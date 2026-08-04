@@ -83,15 +83,41 @@
 
         .ascii-art {
             line-height: 1.1;
-            font-size: 8px;
+            font-size: 7px;
             color: #a1a1aa;
         }
         @media(min-width: 640px) {
-            .ascii-art { font-size: 11px; }
+            .ascii-art { font-size: 10px; }
         }
     </style>
 </head>
 <body class="p-3 sm:p-6 md:p-10 min-h-screen flex flex-col justify-between crt selection:bg-sky-500 selection:text-black">
+
+    <!-- Welcome Notification Modal (Closes on clicking anywhere) -->
+    <div id="welcome-modal" onclick="closeWelcomeModal()" class="fixed inset-0 z-[99999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer">
+        <div class="terminal-box max-w-lg w-full p-6 rounded-lg space-y-4 border border-sky-500/40 relative cursor-default shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+                    <span class="text-xs text-sky-400 font-mono font-bold">SYSTEM_NOTICE.LOG</span>
+                </div>
+                <button onclick="closeWelcomeModal()" class="text-zinc-400 hover:text-white text-xs font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 rounded">CLOSE [X]</button>
+            </div>
+            
+            <div class="space-y-3 text-xs sm:text-sm text-zinc-300 font-mono">
+                <p class="text-sky-400 font-bold">&gt; NEW BEGINNING // FRESH START</p>
+                <p>Hey there! Welcome to my terminal portfolio. I've officially left behind web development and building random .exe applications.</p>
+                <p>I am starting completely fresh in a new direction—focusing on core computer science and learning C++ from scratch.</p>
+                <p class="text-amber-400/90 text-xs pt-1">&gt; Click anywhere on the screen or hit the button below to enter the terminal.</p>
+            </div>
+
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeWelcomeModal()" class="px-4 py-2 bg-sky-500/10 text-sky-400 border border-sky-500/40 hover:bg-sky-500/20 rounded text-xs font-mono transition-all font-bold">ENTER TERMINAL &gt;&gt;</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Top Status Bar -->
     <header class="w-full max-w-4xl mx-auto mb-6">
@@ -105,7 +131,7 @@
             <div class="flex items-center gap-4 text-zinc-400">
                 <span id="live-clock" class="text-sky-400 font-mono">00:00:00</span>
                 <span class="hidden sm:inline">|</span>
-            
+                <span class="hidden sm:inline text-emerald-400">STATUS: ONLINE</span>
             </div>
         </div>
     </header>
@@ -119,7 +145,7 @@
             <!-- Boot sequence header -->
             <div id="boot-seq" class="space-y-2 text-zinc-400 font-mono">
                 <p class="text-xs text-zinc-500">[System initialization sequence initiated...]</p>
-                <p class="text-xs text-zinc-500">Loading compiler toolchains... C++ syntax, basic memory concepts, and terminal environment.</p>
+                <p class="text-xs text-zinc-500">Fresh start: Leaving web dev & .exe apps behind. Stepping into C++ & CS fundamentals.</p>
                 <pre class="ascii-art text-sky-400 my-4 font-mono font-bold">
  ██╗     ██╗ ██████╗ ██  ██  ██████╗ 
  ██║     ██║██╔════╝ ██  ██  ██╔══██╗
@@ -127,9 +153,9 @@
  ██║     ██║██║   ██║██  ██  ██╔═══╝ 
  ███████╗██║╚██████╔╝██  ██  ██║     </pre>
                 <p class="text-white font-bold">&gt; Welcome to LIGHT0X7's Developer Terminal (v2.6.0)</p>
-                <p class="text-xs text-zinc-400">Pranav (LIGHT) // 16yo Computer Science Student based in Chandigarh, India. Just started learning C++ & building foundational projects.</p>
-                
-                <p class="text-xs text-zinc-500">Type <span class="text-sky-400 font-bold">help</span> or click the navigation buttons below to switch mini-views.</p>
+                <p class="text-xs text-zinc-400">Pranav // 16yo Student based in Chandigarh, India. Starting completely fresh with C++ & fundamentals.</p>
+                <p class="text-xs text-amber-400/90">&gt; Note: Just started learning CSS styling to build this terminal interface!</p>
+                <p class="text-xs text-zinc-500">Type <span class="text-sky-400 font-bold">help</span> or click the navigation tabs below to browse.</p>
                 <div class="border-b border-zinc-800 my-4"></div>
             </div>
 
@@ -154,10 +180,11 @@
                         <span>PROFILE.JSON</span>
                     </div>
                     <div class="pl-4 border-l border-zinc-800 space-y-2 text-zinc-300">
-                        <p><span class="text-zinc-500">Name:</span> Pranav (LIGHT)</p>
+                        <p><span class="text-zinc-500">Name:</span> Pranav (LIGHT0X7)</p>
                         <p><span class="text-zinc-500">Age:</span> 16</p>
                         <p><span class="text-zinc-500">Location:</span> Chandigarh, India</p>
-                        <p><span class="text-zinc-500">Focus:</span> Starting C++ Journey & CS Fundamentals</p>
+                        <p><span class="text-zinc-500">Status:</span> Fresh Start // Left Web Dev & .exe apps behind</p>
+                        <p><span class="text-zinc-500">Current Focus:</span> Learning C++ & CS Fundamentals from scratch</p>
                         <p><span class="text-zinc-500">Top Achievement:</span> NASA Space Apps Challenge 2025 (2nd / 140 Global)</p>
                         <p><span class="text-zinc-500">Contact:</span> <a href="mailto:pranavinspiron@gmail.com" class="text-sky-400 hover:underline">pranavinspiron@gmail.com</a></p>
                     </div>
@@ -170,9 +197,9 @@
                         <span>ABOUT.MD</span>
                     </div>
                     <div class="space-y-2 pl-4 border-l border-zinc-800 text-zinc-300 text-sm">
-                        <p class="text-sky-400 font-bold">&gt; DEVELOPER_BACKGROUND</p>
-                        <p>I'm Pranav (known online as LIGHT), a 16-year-old student based in Chandigarh, India, who just started learning C++ and computer science fundamentals.</p>
-                        <p>Fascinated by how code works under the hood, I enjoy experimenting with simple console programs, practicing basic syntax, and participating in hackathons.</p>
+                        <p class="text-sky-400 font-bold">&gt; NEW_CHAPTER</p>
+                        <p>I'm Pranav, a 16-year-old student based in Chandigarh, India. I've recently made a clean break from web development and random .exe app projects.</p>
+                        <p>I'm starting completely fresh in a new direction—learning C++ from scratch and building a solid foundation in computer science.</p>
                         <p class="text-xs text-zinc-500 mt-1">Off-screen: Sketching doodle art and playing competitive tennis.</p>
                     </div>
                 </div>
@@ -184,7 +211,7 @@
                         <span>PATHWAY.LOG</span>
                     </div>
                     <div class="space-y-3 pl-4 border-l border-zinc-800 text-xs sm:text-sm font-mono">
-                        <p class="text-sky-400 font-bold">&gt; LEARNING_PROGRESSION</p>
+                        <p class="text-sky-400 font-bold">&gt; C++_LEARNING_ROADMAP</p>
                         <div class="space-y-2">
                             <div class="bg-zinc-900/60 p-2.5 rounded border border-zinc-800 flex justify-between items-center">
                                 <span>[01] C++ Syntax & Basic Control Structures</span>
@@ -213,7 +240,7 @@
                         <span>PROJECTS.DIR</span>
                     </div>
                     <div class="space-y-3 pl-4 border-l border-zinc-800 text-xs sm:text-sm">
-                        <p class="text-sky-400 font-bold">&gt; STUDENT_PROJECTS</p>
+                        <p class="text-sky-400 font-bold">&gt; C++_STUDENT_PROJECTS</p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div class="bg-zinc-900/50 p-3 rounded border border-zinc-800">
                                 <div class="flex justify-between items-center mb-1">
@@ -294,8 +321,8 @@
                             </div>
                             <div class="bg-zinc-900/40 p-2.5 rounded border border-zinc-800">
                                 <p class="text-zinc-500 font-mono text-[10px]">NOTE #001 // 15 Jul 2026</p>
-                                <p class="text-white font-semibold">First Steps into C++ Syntax</p>
-                                <p class="text-zinc-400">Just started learning C++! Understanding `std::cout`, basic data types, and writing my first `Hello World` program.</p>
+                                <p class="text-white font-semibold">Starting Fresh with C++</p>
+                                <p class="text-zinc-400">Left web dev behind. Understanding `std::cout`, basic data types, and writing my first `Hello World` in C++.</p>
                             </div>
                         </div>
                     </div>
@@ -333,7 +360,7 @@
     <!-- Footer -->
     <footer class="w-full max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 font-mono gap-2">
         <div class="flex items-center gap-3">
-            <span>[ Terminal v2.5 ]</span>
+            <span>[ Terminal v2.6 ]</span>
             <span>|</span>
             <a href="https://github.com/Light-0x7" target="_blank" class="hover:text-sky-400 transition-colors">&lt;github&gt;</a>
         </div>
@@ -342,6 +369,16 @@
 
     <!-- Interactive Terminal Engine Script -->
     <script>
+        // Welcome Modal Closer
+        function closeWelcomeModal() {
+            const modal = document.getElementById('welcome-modal');
+            if(modal) {
+                modal.style.opacity = '0';
+                modal.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => modal.remove(), 250);
+            }
+        }
+
         // Live Clock
         setInterval(() => {
             const now = new Date();
@@ -408,8 +445,12 @@
                     switchView('home');
                     break;
                 default:
-                    // Use clean message fallback instead of alert
-                    alert('Command not recognized: "' + cmd + '". Type home, about, pathway, projects, hackathons, notes, or contact.');
+                    // Clean message fallback
+                    const screen = document.getElementById('output-area');
+                    const notice = document.createElement('div');
+                    notice.className = 'text-xs text-amber-400 font-mono py-1';
+                    notice.innerText = 'Command not recognized: "' + cmd + '". Type home, about, pathway, projects, hackathons, notes, or contact.';
+                    screen.prepend(notice);
                     break;
             }
         }
