@@ -1,34 +1,20 @@
-┌──[ light@localhost ]──[ ~/learning ]───────────────────────┐
+LIGHT
+──────────────────────────────────────────────
 
-$ neofetch
+$ whoami
+> student developer
 
-        LIGHT                    student developer
-        ─────                    ──────────────────
-        C++                      current language
-        Java                     next
-        Python                   later
-        AI/ML                    destination
+$ journey
+> C++ → Java → Python → AI/ML
 
+$ currently
+> C++ / DSA / systems
 
-$ ls -la
+$ building
+> projects · experiments · ideas
 
-drwxr-xr-x  cpp/
-drwxr-xr-x  java/
-drwxr-xr-x  python/
-drwxr-xr-x  ai/
-drwxr-xr-x  experiments/
+$ philosophy
+> understand, then build.
 
-
-$ ./roadmap
-
-C++ ──────► Java ──────► Python ──────► AI/ML
- ▲                                            │
- └────────────── fundamentals ────────────────┘
-
-
-$ echo $MOTTO
-
-"learn the machine, not just the syntax."
-
-
-$ _
+$ status
+> in progress_
