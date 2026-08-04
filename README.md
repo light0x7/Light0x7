@@ -1,26 +1,26 @@
+LIGHT
+────────────────────────────────────────────────────────
 
 $ whoami
 > student developer
 
 $ focus
-> AI / ML · Software · Systems
-
-$ currently
-→ C++ · DSA · Systems
-
-$ roadmap
-→ C++ → Java → Python → AI / ML
-
-$ building
-→ Aether · experiments · things worth understanding
+> C++ → Java → Python → AI/ML
 
 $ learning
-→ mathematics · machine learning · computer science
+> fundamentals
+> dsa
+> systems
+> software
+> intelligence
+
+$ building
+> projects
+> experiments
+> things worth understanding
 
 $ philosophy
-> build first.
-> understand deeper.
-> keep iterating.
+> understand. don't memorize.
 
 $ status
-→ in progress_
+> learning...
