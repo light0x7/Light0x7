@@ -1,42 +1,36 @@
-LIGHT
-──────────────────────────────────────────────
 
+╭──────────────────────────────────────────────────────╮
+│                                                      │
+│      ██╗     ██╗ ██████╗ ██╗  ██╗████████╗           │
+│      ██║     ██║██╔════╝ ██║  ██║╚══██╔══╝           │
+│      ██║     ██║██║  ███╗███████║   ██║              │
+│      ██║     ██║██║   ██║██╔══██║   ██║              │
+│      ███████╗██║╚██████╔╝██║  ██║   ██║              │
+│      ╚══════╝╚═╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝              │
+│                                                      │
+╰──────────────────────────────────────────────────────╯
 $ whoami
 > student developer
 
-$ journey
-> C++ → Java → Python → AI/ML
+$ focus
+> AI / ML · Software · Systems
 
 $ currently
-> C++ / DSA / systems
+→ C++ · DSA · Systems
+
+$ roadmap
+→ C++ → Java → Python → AI / ML
 
 $ building
-> projects · experiments · ideas
+→ Aether · experiments · things worth understanding
+
+$ learning
+→ mathematics · machine learning · computer science
 
 $ philosophy
-> understand, then build.
+> build first.
+> understand deeper.
+> keep iterating.
 
 $ status
-> in progress_
-name: Generate Datas
-on:
-  schedule: # execute every 12 hours
-    - cron: "* */12 * * *"
-  workflow_dispatch:
-jobs:
-  build:
-    name: Jobs to update datas
-    runs-on: ubuntu-latest
-    steps:
-      # Snake Animation
-      - uses: Platane/snk@master
-        id: snake-gif
-with:
-          github_user_name: thepiyushmalhotra
-          svg_out_path: dist/github-contribution-grid-snake.svg
-      - uses: crazy-max/ghaction-github-pages@v2.1.3
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+→ in progress_
