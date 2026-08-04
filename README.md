@@ -1,29 +1,34 @@
-$ ./light
+┌──[ light@localhost ]──[ ~/learning ]───────────────────────┐
 
-> student developer
-> learning how things work.
+$ neofetch
 
-[01] C++
-     fundamentals · dsa · systems
-
-[02] JAVA
-     oop · backend · architecture
-
-[03] PYTHON
-     automation · data · tooling
-
-[04] AI/ML
-     models · deep learning · experiments
+        LIGHT                    student developer
+        ─────                    ──────────────────
+        C++                      current language
+        Java                     next
+        Python                   later
+        AI/ML                    destination
 
 
-$ cat ~/mindset
+$ ls -la
 
-→ understand before abstracting
-→ build before consuming
-→ break things on purpose
+drwxr-xr-x  cpp/
+drwxr-xr-x  java/
+drwxr-xr-x  python/
+drwxr-xr-x  ai/
+drwxr-xr-x  experiments/
 
 
-$ git status
+$ ./roadmap
 
-branch: learning
-status: evolving
+C++ ──────► Java ──────► Python ──────► AI/ML
+ ▲                                            │
+ └────────────── fundamentals ────────────────┘
+
+
+$ echo $MOTTO
+
+"learn the machine, not just the syntax."
+
+
+$ _
