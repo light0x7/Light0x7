@@ -3,641 +3,471 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pranav (LIGHT0X7) — Computer Science & C++</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        canvas: '#09090b',
-                        surface: '#0f0f12',
-                        subtle: '#18181b',
-                        hairline: '#27272a',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #09090b;
-            color: #fafafa;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        ::selection {
-            background-color: #fafafa;
-            color: #09090b;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #09090b;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #27272a;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #3f3f46;
-        }
-
-        .fade-in {
-            animation: fadeIn 0.2s ease-out forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Light — C++ and low-level programming, based in Chandigarh.">
+    <title>Light — Overview</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="cursor.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="project-demos.js" defer></script>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body>
+    <main class="container page-shell">
+        <div class="language-toggle" aria-label="Language selection">[ <span class="language-active">EN</span><span aria-hidden="true"> / </span><span>JP</span> ]</div>
 
-    <!-- Top Navigation Header -->
-    <header class="sticky top-0 z-30 bg-canvas/85 backdrop-blur-md border-b border-hairline">
-        <div class="max-w-3xl mx-auto px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
-            <!-- Brand / Identity -->
-            <button onclick="switchView('overview')" class="flex items-center gap-2.5 text-left group focus:outline-none">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span class="text-sm font-medium tracking-tight text-zinc-100 group-hover:text-white">Pranav</span>
-                <span class="font-mono text-xs text-zinc-500">/ LIGHT0X7</span>
-            </button>
+        <section class="page-view" id="home" data-page-view="home">
+            <header class="intro-header">
+            <h1 class="name">Light <span class="name-japanese" lang="ja">ライト</span></h1>
+            <p class="subtitle">Learning the systems behind the software.</p>
+            <p class="discipline-line">C++ · low-level programming · algorithms</p>
+            <p class="status"><span lang="ja">[ 開発中</span> · Building ]</p>
+            </header>
 
-            <!-- Minimal Navigation Links -->
-            <nav class="hidden sm:flex items-center gap-1" id="desktop-nav">
-                <button onclick="switchView('overview')" data-view="overview" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-white bg-subtle transition">Overview</button>
-                <button onclick="switchView('pathway')" data-view="pathway" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 transition">Pathway</button>
-                <button onclick="switchView('projects')" data-view="projects" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 transition">Projects</button>
-                <button onclick="switchView('recognition')" data-view="recognition" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 transition">Recognition</button>
-                <button onclick="switchView('notes')" data-view="notes" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 transition">Notes</button>
-            </nav>
+            <figure class="visual-frame">
+                <img class="visual-image" src="sl_021821_40890_02.jpg" alt="Abstract dark artwork with flowing waves of gray dots." decoding="async" fetchpriority="high">
+            </figure>
 
-            <!-- Command Palette Trigger -->
-            <button onclick="openCommandModal()" class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-surface hover:bg-subtle border border-hairline text-xs text-zinc-400 hover:text-zinc-200 transition">
-                <span class="font-mono text-[11px]">Terminal</span>
-                <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-canvas border border-hairline text-zinc-500">⌘K</kbd>
-            </button>
-        </div>
+            <section class="content-section about" aria-labelledby="about-heading">
+                <h2 class="section-title" id="about-heading">About</h2>
+                <p>I'm a 16-year-old student based in Chandigarh. I recently stepped away from web development and building standalone <code>.exe</code> utilities to focus intentionally on low-level programming, memory, and algorithmic thinking from scratch.</p>
+            </section>
 
-        <!-- Mobile Sub-Navigation -->
-        <div class="sm:hidden border-t border-hairline px-5 py-2 flex items-center gap-1.5 overflow-x-auto">
-            <button onclick="switchView('overview')" data-view="overview" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-white bg-subtle">Overview</button>
-            <button onclick="switchView('pathway')" data-view="pathway" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400">Pathway</button>
-            <button onclick="switchView('projects')" data-view="projects" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400">Projects</button>
-            <button onclick="switchView('recognition')" data-view="recognition" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400">Recognition</button>
-            <button onclick="switchView('notes')" data-view="notes" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400">Notes</button>
-        </div>
-    </header>
+            <section class="content-section" aria-labelledby="now-heading">
+                <h2 class="section-title" id="now-heading"><span lang="ja">働</span> now</h2>
+                <dl class="data-table">
+                    <div class="data-row"><dt>Building</dt><dd>Zaphyr</dd></div>
+                    <div class="data-row"><dt>Stack</dt><dd>C++ · Rust · Python · Assembly</dd></div>
+                    <div class="data-row"><dt>Ask about</dt><dd>C++ internals, memory management, algorithmic efficiency</dd></div>
+                </dl>
+            </section>
 
-    <!-- Main Editorial Content Container -->
-    <main class="w-full max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-16 flex-grow">
+            <section class="content-section" aria-labelledby="elsewhere-heading">
+                <h2 class="section-title" id="elsewhere-heading"><span lang="ja">連絡</span> elsewhere</h2>
+                <dl class="data-table">
+                    <div class="data-row"><dt>Email</dt><dd><a href="mailto:pranav.official101@gmail.com">pranav.official101@gmail.com</a></dd></div>
+                    <div class="data-row"><dt>GitHub</dt><dd><a href="https://github.com/Light0x7" target="_blank" rel="noopener noreferrer">Light0x7 ↗</a></dd></div>
+                </dl>
+            </section>
 
-        <!-- ==================== VIEW 1: OVERVIEW ==================== -->
-        <section id="view-overview" class="view-panel fade-in space-y-12">
-            <!-- Hero Statement -->
-            <div class="space-y-5">
-                <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-400">
-                    <span>Chandigarh, India</span>
-                    <span>•</span>
-                    <span>Age 16</span>
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100 leading-snug">
-                    Starting fresh with C++ and core computer science fundamentals.
-                </h1>
-                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
-                    I’m Pranav (LIGHT0X7), a 16-year-old student based in Chandigarh. I recently stepped away from web development and building standalone <code class="font-mono text-xs text-zinc-300 bg-subtle px-1.5 py-0.5 rounded border border-hairline">.exe</code> utilities to focus intentionally on low-level programming, memory, and algorithmic thinking from scratch.
-                </p>
-                <div class="flex flex-wrap items-center gap-3 pt-1">
-                    <a href="mailto:pranavinspiron@gmail.com" class="px-3.5 py-2 rounded-lg bg-zinc-100 hover:bg-white text-canvas text-xs font-medium transition">
-                        Get in touch
-                    </a>
-                    <button onclick="copyEmail(this)" class="px-3.5 py-2 rounded-lg bg-surface hover:bg-subtle border border-hairline text-zinc-300 text-xs font-mono transition">
-                        pranavinspiron@gmail.com
-                    </button>
-                    <a href="https://github.com/Light-0x7" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg hover:bg-subtle text-zinc-400 hover:text-zinc-100 text-xs font-medium transition">
-                        GitHub &nearr;
-                    </a>
-                </div>
-            </div>
+            <section class="content-section offscreen" aria-labelledby="offscreen-heading">
+                <h2 class="section-title" id="offscreen-heading">Off-screen</h2>
+                <p><strong>GYM</strong> <span>— Training consistently for physical discipline, strength, and mental resilience.</span></p>
+            </section>
 
-            <hr class="border-hairline">
-
-            <!-- Highlighted Recognition (Clean Editorial Callout) -->
-            <div class="space-y-4">
-                <div class="flex items-center justify-between">
-                    <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-500">Selected Highlight</h2>
-                    <button onclick="switchView('recognition')" class="text-xs text-zinc-400 hover:text-zinc-100 transition">All awards &rarr;</button>
-                </div>
-                <div onclick="switchView('recognition')" class="p-5 rounded-xl bg-surface hover:bg-subtle/70 border border-hairline transition cursor-pointer">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                        <h3 class="text-sm font-semibold text-zinc-100">NASA Space Apps Challenge 2025 — CitySense</h3>
-                        <span class="font-mono text-xs text-zinc-300 bg-canvas px-2 py-0.5 rounded border border-hairline self-start">2nd / 140 Global</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                        Contributed to building an environmental monitoring prototype delivering actionable insights across thermal zones and air quality metrics.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Current Focus & Off-Screen -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div class="space-y-2.5">
-                    <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-500">Current Focus</h2>
-                    <div class="p-4 rounded-xl bg-surface border border-hairline space-y-2">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="font-medium text-zinc-200">Stage 01: C++ Syntax &amp; Control Flow</span>
-                            <span class="font-mono text-zinc-500">25%</span>
-                        </div>
-                        <div class="w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
-                            <div class="h-full bg-zinc-200 w-1/4 rounded-full"></div>
-                        </div>
-                        <p class="text-xs text-zinc-400 pt-1 leading-relaxed">
-                            Practicing standard I/O, conditionals, and iteration loops before moving to functions and parameter passing.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="space-y-2.5">
-                    <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-500">Off-Screen</h2>
-                    <div class="p-4 rounded-xl bg-surface border border-hairline space-y-2.5 text-xs text-zinc-400 leading-relaxed">
-                        <p><span class="text-zinc-200 font-medium">Competitive Tennis</span> — Training on court for discipline, footwork, and match strategy.</p>
-                        <p><span class="text-zinc-200 font-medium">Doodle Art</span> — Sketching monochrome illustrations in spare notebooks.</p>
-                    </div>
-                </div>
-            </div>
+            <footer class="site-footer"><p lang="ja">初心忘るべからず</p></footer>
         </section>
 
-        <!-- ==================== VIEW 2: PATHWAY ==================== -->
-        <section id="view-pathway" class="view-panel hidden fade-in space-y-8">
-            <div class="space-y-2">
-                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">C++ Learning Pathway</h1>
-                <p class="text-sm text-zinc-400">A structured curriculum from basic syntax to object-oriented design.</p>
+        <section class="page-view" id="projects" data-page-view="projects" hidden>
+            <header class="page-intro">
+                <p class="page-kicker">01 / BUILD LOG</p>
+                <h1 class="page-heading">Projects</h1>
+                <p class="page-description">Small, deliberate programs for learning how things work beneath the interface.</p>
+            </header>
+
+            <div class="project-index" data-project-index>
+            <section class="project-group" aria-labelledby="cpp-projects-heading">
+            <header class="project-group-heading">
+                <p>01 / FUNDAMENTALS</p>
+                <h2 id="cpp-projects-heading">C++ projects</h2>
+            </header>
+            <section class="project-grid" aria-label="C++ projects">
+                <article class="project-card project-featured">
+                    <div class="project-meta"><span>ZAPHYR / C++</span><span class="project-state">IN PROGRESS</span></div>
+                    <h2>Zaphyr</h2>
+                    <p>A personal project taking shape alongside my study of C++ and core computer science fundamentals.</p>
+                    <div class="project-tags"><span>C++</span><span>Systems</span><span>Learning</span></div>
+                </article>
+                <button class="project-card project-open" type="button" data-project-open="calculator" data-cursor-hint="OPEN PROJECT">
+                    <div class="project-meta"><span>01 / CONSOLE</span><span class="project-state">BUILT</span></div>
+                    <h2>Console calculator</h2>
+                    <p>A small command-line calculator for practicing arithmetic, input handling, and control flow.</p>
+                    <div class="project-tags"><span>C++</span><span>Control flow</span></div>
+                </button>
+                <button class="project-card project-open" type="button" data-project-open="guessing-game" data-cursor-hint="OPEN PROJECT">
+                    <div class="project-meta"><span>02 / CONSOLE</span><span class="project-state">BUILT</span></div>
+                    <h2>Number guessing game</h2>
+                    <p>A simple terminal game to work through loops, conditions, and keeping track of program state.</p>
+                    <div class="project-tags"><span>C++</span><span>Loops</span></div>
+                </button>
+                <article class="project-card">
+                    <div class="project-meta"><span>03 / CONSOLE</span><span>PLANNED</span></div>
+                    <h2>CLI to-do list</h2>
+                    <p>A compact exercise in strings, standard input and output, and storing a small list of tasks.</p>
+                    <div class="project-tags"><span>C++</span><span>Standard library</span></div>
+                </article>
+            </section>
+            </section>
+
+            <section class="project-group" aria-labelledby="launched-projects-heading">
+            <header class="project-group-heading">
+                <p>02 / BUILT &amp; LAUNCHED</p>
+                <h2 id="launched-projects-heading">Other projects</h2>
+            </header>
+            <section class="project-grid" aria-label="AI and systems projects">
+                <article class="project-card">
+                    <div class="project-meta"><span>AI / CODING</span><span class="project-state">LAUNCHED</span></div>
+                    <h2>Comet Code</h2>
+                    <p>Fine-tuned Mistral's top model and configured it for coding tasks.</p>
+                    <div class="project-tags"><span>Mistral</span><span>Fine-tuning</span><span>Developer tools</span></div>
+                </article>
+                <article class="project-card">
+                    <div class="project-meta"><span>TRUST / ENGINE</span><span class="project-state">LAUNCHED</span></div>
+                    <h2>Amrflux</h2>
+                    <p>A launched trust engine for calculations.</p>
+                    <div class="project-tags"><span>Trust engine</span><span>Calculations</span></div>
+                </article>
+                <article class="project-card project-featured">
+                    <div class="project-meta"><span>GENERATIVE AI / MODEL SERIES</span><span class="project-state">V1–3 LAUNCHED</span></div>
+                    <h2>Cosmic AI</h2>
+                    <p>Versions 1.0, 2.0, 2.0 Tuned, and 3.0 have launched. Version 1.0 launched in July 2025; work continues on Cosmic AI 4.0, a fine-tuned all-in-one model targeting a Claude Opus 5.5-inspired experience.</p>
+                    <div class="project-tags"><span>Generative AI</span><span>Fine-tuning</span><span>4.0 in progress</span></div>
+                </article>
+                <article class="project-card">
+                    <div class="project-meta"><span>DATABASE / NETWORK</span><span class="project-state">LAUNCHED</span></div>
+                    <h2>Velox Memory</h2>
+                    <p>A launched database and memory system using global nodes for low-ping access.</p>
+                    <div class="project-tags"><span>Database</span><span>Global nodes</span><span>Low ping</span></div>
+                </article>
+            </section>
+            </section>
+            <footer class="site-footer"><p lang="ja">初心忘るべからず</p></footer>
             </div>
 
-            <div class="divide-y divide-hairline border-y border-hairline">
-                <!-- Stage 01 -->
-                <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div class="space-y-1 max-w-xl">
-                        <div class="flex items-center gap-2.5">
-                            <span class="font-mono text-xs text-zinc-500">01</span>
-                            <h3 class="text-sm font-medium text-zinc-100">C++ Syntax &amp; Basic Control Structures</h3>
-                        </div>
-                        <p class="text-xs sm:text-sm text-zinc-400 pl-6 leading-relaxed">
-                            Data types, standard input/output streams, conditional branching (<code class="font-mono text-xs text-zinc-300">if-else</code>, <code class="font-mono text-xs text-zinc-300">switch</code>), and loop constructs (<code class="font-mono text-xs text-zinc-300">for</code>, <code class="font-mono text-xs text-zinc-300">while</code>).
-                        </p>
-                    </div>
-                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 text-canvas font-medium self-start sm:ml-6 shrink-0">In Progress</span>
-                </div>
-
-                <!-- Stage 02 -->
-                <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div class="space-y-1 max-w-xl">
-                        <div class="flex items-center gap-2.5">
-                            <span class="font-mono text-xs text-zinc-500">02</span>
-                            <h3 class="text-sm font-medium text-zinc-300">Functions &amp; Parameter Passing</h3>
-                        </div>
-                        <p class="text-xs sm:text-sm text-zinc-500 pl-6 leading-relaxed">
-                            Modular decomposition, function signatures, pass-by-value vs. pass-by-reference, and variable scope.
-                        </p>
-                    </div>
-                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-surface border border-hairline text-zinc-400 self-start sm:ml-6 shrink-0">Up Next</span>
-                </div>
-
-                <!-- Stage 03 -->
-                <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div class="space-y-1 max-w-xl">
-                        <div class="flex items-center gap-2.5">
-                            <span class="font-mono text-xs text-zinc-500">03</span>
-                            <h3 class="text-sm font-medium text-zinc-300">Arrays &amp; Vectors</h3>
-                        </div>
-                        <p class="text-xs sm:text-sm text-zinc-500 pl-6 leading-relaxed">
-                            Fixed-size arrays, dynamic containers with <code class="font-mono text-xs text-zinc-400">std::vector</code>, traversal patterns, and introductory algorithms.
-                        </p>
-                    </div>
-                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-surface border border-hairline text-zinc-500 self-start sm:ml-6 shrink-0">Planned</span>
-                </div>
-
-                <!-- Stage 04 -->
-                <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div class="space-y-1 max-w-xl">
-                        <div class="flex items-center gap-2.5">
-                            <span class="font-mono text-xs text-zinc-500">04</span>
-                            <h3 class="text-sm font-medium text-zinc-300">Object-Oriented Programming in C++</h3>
-                        </div>
-                        <p class="text-xs sm:text-sm text-zinc-500 pl-6 leading-relaxed">
-                            Classes, structs, encapsulation, constructors/destructors, inheritance, and polymorphism.
-                        </p>
-                    </div>
-                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-surface border border-hairline text-zinc-500 self-start sm:ml-6 shrink-0">Planned</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== VIEW 3: PROJECTS ==================== -->
-        <section id="view-projects" class="view-panel hidden fade-in space-y-8">
-            <div class="space-y-2">
-                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">Projects &amp; Labs</h1>
-                <p class="text-sm text-zinc-400">Focused console exercises built to solidify C++ fundamentals.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- Console Calculator -->
-                <div class="p-5 rounded-xl bg-surface border border-hairline flex flex-col justify-between gap-4">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs text-zinc-400">calculator.cpp</span>
-                            <span class="font-mono text-[11px] text-zinc-400 px-2 py-0.5 rounded bg-canvas border border-hairline">In Progress</span>
-                        </div>
-                        <h3 class="text-sm font-semibold text-zinc-100">Console Calculator</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Command-line arithmetic calculator designed to practice operators, input validation, and <code class="font-mono text-zinc-300">switch</code> statements.
-                        </p>
-                    </div>
-                    <button onclick="toggleCode('calc-code')" class="text-left font-mono text-xs text-zinc-300 hover:text-white transition">
-                        View source outline &rarr;
-                    </button>
-                </div>
-
-                <!-- Number Guessing Game -->
-                <div class="p-5 rounded-xl bg-surface border border-hairline flex flex-col justify-between gap-4">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs text-zinc-400">guess.cpp</span>
-                            <span class="font-mono text-[11px] text-zinc-400 px-2 py-0.5 rounded bg-canvas border border-hairline">Planned</span>
-                        </div>
-                        <h3 class="text-sm font-semibold text-zinc-100">Number Guessing Game</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Interactive terminal game to practice <code class="font-mono text-zinc-300">while</code> loops, state tracking, and conditional branching.
-                        </p>
-                    </div>
-                    <button onclick="toggleCode('guess-code')" class="text-left font-mono text-xs text-zinc-300 hover:text-white transition">
-                        View source outline &rarr;
-                    </button>
-                </div>
-
-                <!-- Simple To-Do List -->
-                <div class="p-5 rounded-xl bg-surface border border-hairline flex flex-col justify-between gap-4">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs text-zinc-400">todo.cpp</span>
-                            <span class="font-mono text-[11px] text-zinc-400 px-2 py-0.5 rounded bg-canvas border border-hairline">Planned</span>
-                        </div>
-                        <h3 class="text-sm font-semibold text-zinc-100">Simple To-Do List</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Minimal CLI task manager to practice standard string input/output and basic list storage.
-                        </p>
-                    </div>
-                    <span class="font-mono text-xs text-zinc-500">Stage 03 milestone</span>
-                </div>
-
-                <!-- Terminal Portfolio -->
-                <div class="p-5 rounded-xl bg-surface border border-hairline flex flex-col justify-between gap-4">
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-mono text-xs text-zinc-400">portfolio</span>
-                            <span class="font-mono text-[11px] text-zinc-100 px-2 py-0.5 rounded bg-subtle border border-hairline">Built</span>
-                        </div>
-                        <h3 class="text-sm font-semibold text-zinc-100">Minimalist Portfolio</h3>
-                        <p class="text-xs text-zinc-400 leading-relaxed">
-                            Clean editorial web presence with an integrated command palette (<code class="font-mono text-zinc-300">⌘K</code>) documenting my transition to C++.
-                        </p>
-                    </div>
-                    <a href="https://github.com/Light-0x7" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-300 hover:text-white transition">
-                        github.com/Light-0x7 &nearr;
-                    </a>
-                </div>
-            </div>
-
-            <!-- Expandable Code Preview Panels -->
-            <div id="calc-code" class="hidden p-4 rounded-xl bg-surface border border-hairline space-y-2">
-                <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
-                    <span>calculator.cpp — Draft</span>
-                    <button onclick="toggleCode('calc-code')" class="hover:text-white">Close</button>
-                </div>
-                <pre class="font-mono text-xs text-zinc-300 overflow-x-auto leading-relaxed"><code>#include &lt;iostream&gt;
+            <section class="project-detail" data-project-detail="calculator" aria-labelledby="calculator-title" hidden>
+                <header class="project-detail-heading">
+                    <button class="project-back" type="button" data-project-back data-cursor-hint="BACK TO PROJECTS">← All projects</button>
+                    <p class="page-kicker">01 / CONSOLE</p>
+                    <h2 class="page-heading" id="calculator-title">Console calculator</h2>
+                    <p class="page-description">A small C++ calculator demonstrating arithmetic, switch-based control flow, and input validation.</p>
+                </header>
+                <div class="project-detail-layout">
+                    <div class="project-docs">
+                        <section class="project-readme" aria-labelledby="calculator-readme-title">
+                            <p class="project-panel-kicker">README.md</p>
+                            <h3 id="calculator-readme-title">Overview</h3>
+                            <p>Reads expressions in the form <code>number operator number</code> and supports addition, subtraction, multiplication, and division.</p>
+                            <h3>Input and validation</h3>
+                            <ul>
+                                <li>Use an expression such as <code>10.5 + 4</code>.</li>
+                                <li>Invalid input is cleared so another expression can be entered.</li>
+                                <li>Unsupported operators and division by zero return clear errors.</li>
+                            </ul>
+                            <h3>Build and run</h3>
+                            <p><code>g++ -std=c++17 calculator.cpp -o calculator</code></p>
+                            <p>Run <code>./calculator</code> (or <code>calculator.exe</code> on Windows).</p>
+                        </section>
+                        <section class="project-source" aria-labelledby="calculator-source-title">
+                            <div class="project-source-heading">
+                                <div><p class="project-panel-kicker">SOURCE</p><h3 id="calculator-source-title">calculator.cpp</h3></div>
+                                <button type="button" class="source-copy" data-copy-source="calculator" data-cursor-hint="COPY SOURCE">Copy code</button>
+                            </div>
+                            <pre><code data-source-code="calculator">#include &lt;iostream&gt;
+#include &lt;limits&gt;
 
 int main() {
-    double a, b;
+    double num1, num2;
     char op;
-    std::cout &lt;&lt; "Expression (e.g. 12 + 4): ";
-    std::cin &gt;&gt; a &gt;&gt; op &gt;&gt; b;
+    char choice = 'y';
 
-    switch (op) {
-        case '+': std::cout &lt;&lt; a + b &lt;&lt; '\n'; break;
-        case '-': std::cout &lt;&lt; a - b &lt;&lt; '\n'; break;
-        case '*': std::cout &lt;&lt; a * b &lt;&lt; '\n'; break;
-        case '/': std::cout &lt;&lt; (b != 0 ? a / b : 0) &lt;&lt; '\n'; break;
+    std::cout &lt;&lt; "=== C++ Console Calculator ===\n";
+
+    while (choice == 'y' || choice == 'Y') {
+        std::cout &lt;&lt; "\nEnter an expression (e.g., 10.5 + 4): ";
+
+        if (!(std::cin &gt;&gt; num1 &gt;&gt; op &gt;&gt; num2)) {
+            std::cout &lt;&lt; "Invalid input format. Use: [number] [operator] [number]\n";
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits&lt;std::streamsize&gt;::max(), '\n');
+            continue;
+        }
+
+        switch (op) {
+            case '+': std::cout &lt;&lt; "Result: " &lt;&lt; (num1 + num2) &lt;&lt; '\n'; break;
+            case '-': std::cout &lt;&lt; "Result: " &lt;&lt; (num1 - num2) &lt;&lt; '\n'; break;
+            case '*': std::cout &lt;&lt; "Result: " &lt;&lt; (num1 * num2) &lt;&lt; '\n'; break;
+            case '/':
+                if (num2 == 0) {
+                    std::cout &lt;&lt; "Error: Division by zero is not allowed.\n";
+                } else {
+                    std::cout &lt;&lt; "Result: " &lt;&lt; (num1 / num2) &lt;&lt; '\n';
+                }
+                break;
+            default:
+                std::cout &lt;&lt; "Error: Unsupported operator '" &lt;&lt; op &lt;&lt; "'. Use +, -, *, or /.\n";
+                break;
+        }
+
+        std::cout &lt;&lt; "Do another calculation? (y/n): ";
+        std::cin &gt;&gt; choice;
     }
+
+    std::cout &lt;&lt; "Calculator closed.\n";
     return 0;
 }</code></pre>
-            </div>
-
-            <div id="guess-code" class="hidden p-4 rounded-xl bg-surface border border-hairline space-y-2">
-                <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
-                    <span>guess.cpp — Draft</span>
-                    <button onclick="toggleCode('guess-code')" class="hover:text-white">Close</button>
+                        </section>
+                    </div>
+                    <aside class="project-terminal" data-terminal="calculator" aria-label="Calculator interactive demo">
+                        <div class="terminal-header"><span>WEB DEMO / TERMINAL</span><span class="terminal-status" data-terminal-status>RUNNING</span></div>
+                        <div class="terminal-output" data-terminal-output role="log" aria-live="polite">
+                            <p>=== C++ Console Calculator ===</p>
+                            <p>Enter an expression (e.g., 10.5 + 4):</p>
+                        </div>
+                        <form class="terminal-form" data-terminal-form>
+                            <label class="sr-only" for="calculator-input">Enter a calculator expression</label>
+                            <input id="calculator-input" data-terminal-input type="text" autocomplete="off" placeholder="10.5 + 4">
+                            <div class="terminal-actions">
+                                <button type="submit" data-terminal-run>Run</button>
+                                <button type="button" data-terminal-stop data-cursor-hint="STOP DEMO">Stop</button>
+                            </div>
+                        </form>
+                        <p class="terminal-note">Interactive browser demo; the C++ source above is provided for native compilation.</p>
+                    </aside>
                 </div>
-                <pre class="font-mono text-xs text-zinc-300 overflow-x-auto leading-relaxed"><code>#include &lt;iostream&gt;
-#include &lt;cstdlib&gt;
-#include &lt;ctime&gt;
+            </section>
+
+            <section class="project-detail" data-project-detail="guessing-game" aria-labelledby="guessing-title" hidden>
+                <header class="project-detail-heading">
+                    <button class="project-back" type="button" data-project-back data-cursor-hint="BACK TO PROJECTS">← All projects</button>
+                    <p class="page-kicker">02 / CONSOLE</p>
+                    <h2 class="page-heading" id="guessing-title">Number guessing game</h2>
+                    <p class="page-description">A terminal game using C++ random numbers, loops, and state tracking.</p>
+                </header>
+                <div class="project-detail-layout">
+                    <div class="project-docs">
+                        <section class="project-readme" aria-labelledby="guessing-readme-title">
+                            <p class="project-panel-kicker">README.md</p>
+                            <h3 id="guessing-readme-title">Overview</h3>
+                            <p>The program chooses a secret number from 1 to 100. Enter guesses until you find it; the game reports whether each guess is too high or too low.</p>
+                            <h3>Input and game rules</h3>
+                            <ul>
+                                <li>Enter a whole number between 1 and 100.</li>
+                                <li>Out-of-range guesses are reported and count as attempts.</li>
+                                <li>Non-numeric input is rejected without ending the game.</li>
+                            </ul>
+                            <h3>Build and run</h3>
+                            <p><code>g++ -std=c++17 guessing_game.cpp -o guessing_game</code></p>
+                            <p>Run <code>./guessing_game</code> (or <code>guessing_game.exe</code> on Windows).</p>
+                        </section>
+                        <section class="project-source" aria-labelledby="guessing-source-title">
+                            <div class="project-source-heading">
+                                <div><p class="project-panel-kicker">SOURCE</p><h3 id="guessing-source-title">guessing_game.cpp</h3></div>
+                                <button type="button" class="source-copy" data-copy-source="guessing-game" data-cursor-hint="COPY SOURCE">Copy code</button>
+                            </div>
+                            <pre><code data-source-code="guessing-game">#include &lt;iostream&gt;
+#include &lt;limits&gt;
+#include &lt;random&gt;
 
 int main() {
-    std::srand(static_cast&lt;unsigned&gt;(std::time(nullptr)));
-    int target = (std::rand() % 100) + 1;
-    int guess = 0;
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution&lt;&gt; distrib(1, 100);
 
-    while (guess != target) {
-        std::cout &lt;&lt; "Enter guess (1-100): ";
-        std::cin &gt;&gt; guess;
-        if (guess &lt; target) std::cout &lt;&lt; "Higher\n";
-        else if (guess &gt; target) std::cout &lt;&lt; "Lower\n";
-    }
-    std::cout &lt;&lt; "Correct.\n";
+    const int secretNumber = distrib(gen);
+    int guess = 0;
+    int attempts = 0;
+
+    std::cout &lt;&lt; "=== Number Guessing Game ===\n";
+    std::cout &lt;&lt; "I have picked a number between 1 and 100.\n";
+
+    do {
+        std::cout &lt;&lt; "\nEnter your guess: ";
+
+        if (!(std::cin &gt;&gt; guess)) {
+            std::cout &lt;&lt; "Please enter a valid whole number.\n";
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits&lt;std::streamsize&gt;::max(), '\n');
+            continue;
+        }
+
+        ++attempts;
+
+        if (guess &lt; 1 || guess &gt; 100) {
+            std::cout &lt;&lt; "Out of bounds! Guess between 1 and 100.\n";
+        } else if (guess &lt; secretNumber) {
+            std::cout &lt;&lt; "Too low! Try again.\n";
+        } else if (guess &gt; secretNumber) {
+            std::cout &lt;&lt; "Too high! Try again.\n";
+        } else {
+            std::cout &lt;&lt; "\nCorrect! You guessed " &lt;&lt; secretNumber
+                      &lt;&lt; " in " &lt;&lt; attempts &lt;&lt; " attempts.\n";
+        }
+    } while (guess != secretNumber);
+
     return 0;
 }</code></pre>
-            </div>
+                        </section>
+                    </div>
+                    <aside class="project-terminal" data-terminal="guessing-game" aria-label="Number guessing game interactive demo">
+                        <div class="terminal-header"><span>WEB DEMO / TERMINAL</span><span class="terminal-status" data-terminal-status>READY</span></div>
+                        <div class="terminal-output" data-terminal-output role="log" aria-live="polite">
+                            <p>Press Start to pick a number between 1 and 100.</p>
+                        </div>
+                        <form class="terminal-form" data-terminal-form>
+                            <label class="sr-only" for="guessing-input">Enter a whole-number guess</label>
+                            <input id="guessing-input" data-terminal-input type="text" inputmode="numeric" autocomplete="off" placeholder="1 to 100" disabled>
+                            <div class="terminal-actions">
+                                <button type="submit" data-terminal-run>Start</button>
+                                <button type="button" data-terminal-stop data-cursor-hint="STOP GAME">Stop</button>
+                            </div>
+                        </form>
+                        <p class="terminal-note">Interactive browser demo; the C++ source above is provided for native compilation.</p>
+                    </aside>
+                </div>
+            </section>
         </section>
 
-        <!-- ==================== VIEW 4: RECOGNITION ==================== -->
-        <section id="view-recognition" class="view-panel hidden fade-in space-y-8">
-            <div class="space-y-2">
-                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">Hackathons &amp; Recognition</h1>
-                <p class="text-sm text-zinc-400">Selected global competitions and community engineering events.</p>
-            </div>
+        <section class="page-view" id="experience" data-page-view="experience" hidden>
+            <header class="page-intro">
+                <p class="page-kicker">02 / PATH SO FAR</p>
+                <h1 class="page-heading">Experience</h1>
+                <p class="page-description">A record of what I’m learning, building, and contributing to along the way.</p>
+            </header>
 
-            <div class="divide-y divide-hairline border-y border-hairline">
-                <!-- NASA Space Apps -->
-                <div class="py-6 space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="text-base font-semibold text-zinc-100">NASA Space Apps Challenge 2025</h3>
-                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-zinc-100 text-canvas font-medium">2nd / 140 Global</span>
+            <section class="experience-list" aria-label="Experience and learning">
+                <article class="experience-entry">
+                    <div class="experience-date">NOW</div>
+                    <div class="experience-content">
+                        <div class="experience-title-row"><h2>Independent study</h2><span class="experience-label">ONGOING</span></div>
+                        <p class="experience-subtitle">C++ · Computer science fundamentals</p>
+                        <p>Stepped away from web development and standalone .exe utilities to focus on low-level programming, memory, and algorithmic thinking from the ground up.</p>
                     </div>
-                    <p class="font-mono text-xs text-zinc-400">Project: CitySense</p>
-                    <p class="text-sm text-zinc-400 leading-relaxed pt-1">
-                        Contributed to building an environmental monitoring prototype delivering insights across urban thermal zones and air quality metrics.
-                    </p>
-                </div>
-
-                <!-- MLH Hacking for Good -->
-                <div class="py-6 space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="text-base font-semibold text-zinc-100">Global Hack Week: Hacking for Good</h3>
-                        <span class="font-mono text-xs text-zinc-500">MLH • 2026</span>
-                    </div>
-                    <p class="text-sm text-zinc-400 leading-relaxed">
-                        Participated in community-focused coding challenges aimed at solving social impact problems through accessible technology.
-                    </p>
-                </div>
-
-                <!-- MLH Data Week -->
-                <div class="py-6 space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="text-base font-semibold text-zinc-100">Global Hack Week: Data Week</h3>
-                        <span class="font-mono text-xs text-zinc-500">MLH • 2025</span>
-                    </div>
-                    <p class="text-sm text-zinc-400 leading-relaxed">
-                        Explored data handling fundamentals, practiced dataset visualization challenges, and collaborated in technical workshops.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== VIEW 5: NOTES ==================== -->
-        <section id="view-notes" class="view-panel hidden fade-in space-y-8">
-            <div class="space-y-2">
-                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">Notes</h1>
-                <p class="text-sm text-zinc-400">Brief entries documenting my C++ learning progress.</p>
-            </div>
-
-            <div class="divide-y divide-hairline border-y border-hairline">
-                <article class="py-6 space-y-2">
-                    <div class="flex items-center gap-3 font-mono text-xs text-zinc-500">
-                        <span>04 Aug 2026</span>
-                        <span>•</span>
-                        <span>Entry #002</span>
-                    </div>
-                    <h3 class="text-base font-semibold text-zinc-100">Practicing Control Flow in C++</h3>
-                    <p class="text-sm text-zinc-400 leading-relaxed">
-                        Learning how <code class="font-mono text-xs text-zinc-300">if-else</code> statements and <code class="font-mono text-xs text-zinc-300">while</code> loops work together to govern program execution flow. Writing small terminal routines without external abstractions makes logic much clearer.
-                    </p>
                 </article>
-
-                <article class="py-6 space-y-2">
-                    <div class="flex items-center gap-3 font-mono text-xs text-zinc-500">
-                        <span>15 Jul 2026</span>
-                        <span>•</span>
-                        <span>Entry #001</span>
+                <article class="experience-entry">
+                    <div class="experience-date">LEAD</div>
+                    <div class="experience-content">
+                        <div class="experience-title-row"><h2>Lead Developer · Apple MC</h2><span class="experience-label">DEVELOPMENT</span></div>
+                        <p class="experience-subtitle">Minecraft community</p>
+                        <p>Led development for Apple MC.</p>
                     </div>
-                    <h3 class="text-base font-semibold text-zinc-100">Starting Fresh with C++</h3>
-                    <p class="text-sm text-zinc-400 leading-relaxed">
-                        Left web development and standalone <code class="font-mono text-xs text-zinc-300">.exe</code> projects behind. Focusing on <code class="font-mono text-xs text-zinc-300">std::cout</code>, primitive data types, compilation, and writing my first clean C++ programs from scratch.
-                    </p>
                 </article>
-            </div>
+                <article class="experience-entry">
+                    <div class="experience-date">OWNER</div>
+                    <div class="experience-content">
+                        <div class="experience-title-row"><h2>Community owner</h2><span class="experience-label">OPERATIONS</span></div>
+                        <p class="experience-subtitle">Mellow MC · Ibome SMP · Zen MC</p>
+                        <p>Owned and operated the Mellow MC, Ibome SMP, and Zen MC communities.</p>
+                    </div>
+                </article>
+                <article class="experience-entry">
+                    <div class="experience-date">MANAGER</div>
+                    <div class="experience-content">
+                        <div class="experience-title-row"><h2>Head Manager · Jartex Network</h2><span class="experience-label">LEADERSHIP</span></div>
+                        <p>Worked as Head Manager at Jartex Network.</p>
+                    </div>
+                </article>
+                <article class="experience-entry">
+                    <div class="experience-date">2026</div>
+                    <div class="experience-content">
+                        <div class="experience-title-row"><h2>MLH hackathon participant</h2><span class="experience-label">TEAM PROJECT</span></div>
+                        <p class="experience-subtitle">Major League Hacking</p>
+                        <p>Worked with a team to build and deploy a full-stack solution in 36 hours, concentrating on rapid prototyping and API integration.</p>
+                    </div>
+                </article>
+                <article class="experience-entry">
+                    <div class="experience-date">2025</div>
+                    <div class="experience-content">
+                        <div class="experience-title-row"><h2>NASA Space Apps Challenge</h2><span class="experience-label">CITYSENSE</span></div>
+                        <p class="experience-subtitle">Environmental monitoring prototype</p>
+                        <p>Contributed to CitySense, sharing actionable insights across thermal zones and air quality metrics. Placed 2nd among 140 globally.</p>
+                    </div>
+                </article>
+            </section>
+            <footer class="site-footer"><p lang="ja">初心忘るべからず</p></footer>
         </section>
 
+        <section class="page-view" id="hackathons" data-page-view="hackathons" hidden>
+            <header class="page-intro">
+                <p class="page-kicker">03 / COMPETITIONS</p>
+                <h1 class="page-heading">Hackathons</h1>
+            </header>
+
+            <section class="hackathon-list" aria-label="Hackathon history">
+                <article class="hackathon">
+                    <h2>NASA Space Apps Challenge 2027</h2>
+                    <p class="hackathon-project">CitySense</p>
+                    <dl class="data-table">
+                        <div class="data-row"><dt>Role</dt><dd>Participant</dd></div>
+                        <div class="data-row"><dt>Desc</dt><dd>Contributed to building an environmental monitoring prototype delivering actionable insights across thermal zones and air quality metrics.</dd></div>
+                    </dl>
+                </article>
+                <article class="hackathon">
+                    <h2>NASA Space Apps Challenge 2026</h2>
+                    <dl class="data-table">
+                        <div class="data-row"><dt>Role</dt><dd>Participant</dd></div>
+                    </dl>
+                </article>
+                <article class="hackathon">
+                    <h2>Major League Hacking (MLH) Hackathon 2026</h2>
+                    <dl class="data-table">
+                        <div class="data-row"><dt>Role</dt><dd>Participant</dd></div>
+                        <div class="data-row"><dt>Desc</dt><dd>Collaborated in a fast-paced team environment to build and deploy a full-stack solution within a 36-hour constraint, focusing on rapid prototyping and API integration.</dd></div>
+                    </dl>
+                </article>
+                <article class="hackathon">
+                    <h2>NASA Space Apps Challenge 2025</h2>
+                    <dl class="data-table">
+                        <div class="data-row"><dt>Role</dt><dd>2nd / 140 Global</dd></div>
+                        <div class="data-row"><dt>Project</dt><dd>CitySense</dd></div>
+                        <div class="data-row"><dt>Desc</dt><dd>Contributed to building an environmental monitoring prototype delivering insights across urban thermal zones and air quality metrics.</dd></div>
+                    </dl>
+                </article>
+                <article class="hackathon">
+                    <h2>Global Hack Week: Hacking for Good</h2>
+                    <p class="hackathon-project">MLH · 2026</p>
+                    <dl class="data-table">
+                        <div class="data-row"><dt>Role</dt><dd>Participant</dd></div>
+                        <div class="data-row"><dt>Desc</dt><dd>Participated in community-focused coding challenges aimed at solving social impact problems through accessible technology.</dd></div>
+                    </dl>
+                </article>
+                <article class="hackathon">
+                    <h2>Global Hack Week: Data Week</h2>
+                    <p class="hackathon-project">MLH · 2025</p>
+                    <dl class="data-table">
+                        <div class="data-row"><dt>Role</dt><dd>Participant</dd></div>
+                        <div class="data-row"><dt>Desc</dt><dd>Explored data handling fundamentals, practiced dataset visualization challenges, and collaborated in technical workshops.</dd></div>
+                    </dl>
+                </article>
+            </section>
+            <footer class="site-footer"><p lang="ja">初心忘るべからず</p></footer>
+        </section>
+
+        <section class="page-view" id="blogs" data-page-view="blogs" hidden>
+            <header class="page-intro">
+                <p class="page-kicker">04 / NOTES FROM THE PROCESS</p>
+                <h1 class="page-heading">Blogs</h1>
+                <p class="page-description">Working notes on learning to think clearly about code and computers.</p>
+            </header>
+
+            <section class="blog-list" aria-label="Learning notes">
+                <article class="blog-card">
+                    <div class="blog-meta"><span>LEARNING NOTE 03</span><span>IN PROGRESS</span></div>
+                    <h2>Starting again with fundamentals</h2>
+                    <p>After building for the web and making small standalone utilities, I wanted to understand more of what happens underneath. I’m taking the slower route: syntax, memory, and the logic behind each program.</p>
+                    <div class="blog-tags"><span>LEARNING</span><span>C++</span></div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-meta"><span>LEARNING NOTE 02</span><span>IN PROGRESS</span></div>
+                    <h2>Make the small program work first</h2>
+                    <p>A focused console exercise makes it easier to see one idea at a time. Start with input and control flow, test the behavior, then build on what the program already does.</p>
+                    <div class="blog-tags"><span>PROCESS</span><span>FUNDAMENTALS</span></div>
+                </article>
+                <article class="blog-card">
+                    <div class="blog-meta"><span>LEARNING NOTE 01</span><span>IN PROGRESS</span></div>
+                    <h2>Learning to reason about memory</h2>
+                    <p>Understanding how data is represented and used is part of the reason I’m exploring lower-level programming. It gives every abstraction a more concrete foundation.</p>
+                    <div class="blog-tags"><span>COMPUTER SCIENCE</span><span>MEMORY</span></div>
+                </article>
+            </section>
+            <footer class="site-footer"><p lang="ja">初心忘るべからず</p></footer>
+        </section>
     </main>
 
-    <!-- Minimal Footer -->
-    <footer class="border-t border-hairline">
-        <div class="max-w-3xl mx-auto px-5 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
-            <div class="flex items-center gap-2">
-                <span class="text-zinc-300 font-medium">Pranav (LIGHT0X7)</span>
-                <span>•</span>
-                <span>Chandigarh, India</span>
-            </div>
-            <div class="flex items-center gap-4 font-mono">
-                <a href="mailto:pranavinspiron@gmail.com" class="hover:text-zinc-200 transition">Email</a>
-                <a href="https://github.com/Light-0x7" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition">GitHub</a>
-                <button onclick="openCommandModal()" class="hover:text-zinc-200 transition">⌘K</button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Minimal Command Palette / Terminal Modal (⌘K or /) -->
-    <div id="cmd-modal" onclick="closeCommandModal()" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-start justify-center pt-20 sm:pt-28 px-4">
-        <div onclick="event.stopPropagation()" class="w-full max-w-lg rounded-xl bg-surface border border-hairline shadow-2xl overflow-hidden">
-            <!-- Input Bar -->
-            <form onsubmit="handleCommandSubmit(event)" class="flex items-center gap-3 px-4 py-3 border-b border-hairline">
-                <span class="font-mono text-xs text-zinc-500">$</span>
-                <input 
-                    type="text" 
-                    id="cmd-input" 
-                    placeholder="Type a view or command (overview, pathway, projects, notes, copy)..." 
-                    class="w-full bg-transparent text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none font-mono"
-                    autocomplete="off"
-                >
-                <button type="button" onclick="closeCommandModal()" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-canvas border border-hairline text-zinc-500 hover:text-zinc-300">ESC</button>
-            </form>
-
-            <!-- Quick Actions List -->
-            <div class="p-2 space-y-0.5 font-mono text-xs" id="cmd-suggestions">
-                <button onclick="execCmd('overview')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
-                    <span>overview</span>
-                    <span class="text-zinc-500 text-[11px]">Profile &amp; summary</span>
-                </button>
-                <button onclick="execCmd('pathway')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
-                    <span>pathway</span>
-                    <span class="text-zinc-500 text-[11px]">C++ learning roadmap</span>
-                </button>
-                <button onclick="execCmd('projects')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
-                    <span>projects</span>
-                    <span class="text-zinc-500 text-[11px]">C++ labs &amp; code drafts</span>
-                </button>
-                <button onclick="execCmd('recognition')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
-                    <span>recognition</span>
-                    <span class="text-zinc-500 text-[11px]">NASA Space Apps &amp; MLH</span>
-                </button>
-                <button onclick="execCmd('notes')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
-                    <span>notes</span>
-                    <span class="text-zinc-500 text-[11px]">Developer journal</span>
-                </button>
-                <button onclick="execCmd('copy')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
-                    <span>copy email</span>
-                    <span class="text-zinc-500 text-[11px]">pranavinspiron@gmail.com</span>
-                </button>
-            </div>
-
-            <!-- Feedback Footer -->
-            <div id="cmd-feedback" class="px-4 py-2 bg-canvas border-t border-hairline font-mono text-[11px] text-zinc-500 flex justify-between">
-                <span>Press Enter to run</span>
-                <span>LIGHT0X7</span>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const validViews = ['overview', 'pathway', 'projects', 'recognition', 'notes'];
-
-        function switchView(viewName) {
-            if (!validViews.includes(viewName)) return;
-
-            document.querySelectorAll('.view-panel').forEach(panel => {
-                panel.classList.add('hidden');
-            });
-
-            const target = document.getElementById('view-' + viewName);
-            if (target) {
-                target.classList.remove('hidden');
-                target.classList.remove('fade-in');
-                void target.offsetWidth;
-                target.classList.add('fade-in');
-            }
-
-            document.querySelectorAll('.nav-link').forEach(link => {
-                const isMatch = link.getAttribute('data-view') === viewName;
-                if (isMatch) {
-                    link.classList.remove('text-zinc-400', 'hover:text-zinc-100');
-                    link.classList.add('text-white', 'bg-subtle');
-                } else {
-                    link.classList.remove('text-white', 'bg-subtle');
-                    link.classList.add('text-zinc-400', 'hover:text-zinc-100');
-                }
-            });
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function toggleCode(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.toggle('hidden');
-        }
-
-        function copyEmail(btnEl) {
-            const email = 'pranavinspiron@gmail.com';
-            const input = document.createElement('input');
-            input.value = email;
-            document.body.appendChild(input);
-            input.select();
-            document.execCommand('copy');
-            document.body.removeChild(input);
-
-            if (btnEl) {
-                const original = btnEl.textContent;
-                btnEl.textContent = 'Copied to clipboard';
-                setTimeout(() => { btnEl.textContent = original; }, 1800);
-            }
-        }
-
-        // Command Palette Logic
-        function openCommandModal() {
-            const modal = document.getElementById('cmd-modal');
-            const input = document.getElementById('cmd-input');
-            modal.classList.remove('hidden');
-            input.value = '';
-            setTimeout(() => input.focus(), 10);
-        }
-
-        function closeCommandModal() {
-            document.getElementById('cmd-modal').classList.add('hidden');
-        }
-
-        function handleCommandSubmit(e) {
-            e.preventDefault();
-            const val = document.getElementById('cmd-input').value.trim().toLowerCase();
-            if (!val) return;
-            execCmd(val);
-        }
-
-        function execCmd(raw) {
-            const cmd = raw.trim().toLowerCase();
-            const feedback = document.getElementById('cmd-feedback');
-
-            if (validViews.includes(cmd) || cmd === 'home' || cmd === 'about') {
-                const mapped = (cmd === 'home' || cmd === 'about') ? 'overview' : cmd;
-                switchView(mapped);
-                closeCommandModal();
-                return;
-            }
-
-            if (cmd === 'hackathons' || cmd === 'awards') {
-                switchView('recognition');
-                closeCommandModal();
-                return;
-            }
-
-            if (cmd === 'copy' || cmd === 'copy email' || cmd === 'email' || cmd === 'contact') {
-                copyEmail(null);
-                feedback.innerHTML = '<span class="text-zinc-200">Copied pranavinspiron@gmail.com</span><span>LIGHT0X7</span>';
-                setTimeout(closeCommandModal, 700);
-                return;
-            }
-
-            if (cmd === 'github') {
-                window.open('https://github.com/Light-0x7', '_blank', 'noopener,noreferrer');
-                closeCommandModal();
-                return;
-            }
-
-            feedback.innerHTML = `<span class="text-zinc-300">Unknown command: "${cmd}"</span><span>Try: pathway, projects, notes, copy</span>`;
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                const modal = document.getElementById('cmd-modal');
-                modal.classList.contains('hidden') ? openCommandModal() : closeCommandModal();
-            } else if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-                e.preventDefault();
-                openCommandModal();
-            } else if (e.key === 'Escape') {
-                closeCommandModal();
-            }
-        });
-    </script>
+    <nav class="bottom-nav" aria-label="Portfolio pages">
+        <a href="#home" data-page="home" aria-current="page">home</a>
+        <a href="#projects" data-page="projects">projects</a>
+        <a href="#experience" data-page="experience">experience</a>
+        <a href="#hackathons" data-page="hackathons">hackathons</a>
+        <a href="#blogs" data-page="blogs">blogs</a>
+    </nav>
 </body>
 </html>
