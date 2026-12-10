@@ -3,456 +3,641 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LIGHT0X7 // Terminal Journal</title>
-    <link rel="icon" href="light.png" type="image/png">
+    <title>Pranav (LIGHT0X7) — Computer Science & C++</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap');
-
-        :root {
-            --bg-color: #0c0c0e;
-            --panel-bg: #121216;
-            --border-color: #27272a;
-            --text-main: #d4d4d8;
-            --text-dim: #71717a;
-            --accent-cyan: #38bdf8;
-            --accent-green: #4ade80;
-            --accent-amber: #f59e0b;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
-            overflow-x: hidden;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* CRT Scanline Effect */
-        .crt::before {
-            content: " ";
-            display: block;
-            position: fixed;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-            z-index: 99999;
-            background-size: 100% 3px, 3px 100%;
-            pointer-events: none;
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-color);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-color);
-            border-radius: 2px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--accent-cyan);
-        }
-
-        .terminal-box {
-            background: var(--panel-bg);
-            border: 1px solid var(--border-color);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-        }
-
-        .command-input {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--accent-cyan);
-            font-family: 'JetBrains Mono', monospace;
-            width: 100%;
-        }
-
-        .blink {
-            animation: blink-animation 1s steps(2, start) infinite;
-        }
-
-        @keyframes blink-animation {
-            to {
-                visibility: hidden;
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#09090b',
+                        surface: '#0f0f12',
+                        subtle: '#18181b',
+                        hairline: '#27272a',
+                    }
+                }
             }
         }
-
-        .ascii-art {
-            line-height: 1.1;
-            font-size: 7px;
-            color: #a1a1aa;
+    </script>
+    <style>
+        body {
+            background-color: #09090b;
+            color: #fafafa;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-        @media(min-width: 640px) {
-            .ascii-art { font-size: 10px; }
+
+        ::selection {
+            background-color: #fafafa;
+            color: #09090b;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
-<body class="p-3 sm:p-6 md:p-10 min-h-screen flex flex-col justify-between crt selection:bg-sky-500 selection:text-black">
+<body class="min-h-screen flex flex-col justify-between">
 
-    <!-- Welcome Notification Modal (Closes on clicking anywhere) -->
-    <div id="welcome-modal" onclick="closeWelcomeModal()" class="fixed inset-0 z-[99999] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer">
-        <div class="terminal-box max-w-lg w-full p-6 rounded-lg space-y-4 border border-sky-500/40 relative cursor-default shadow-2xl" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-                <div class="flex items-center gap-2">
-                    <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-                    <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
-                    <span class="text-xs text-sky-400 font-mono font-bold">SYSTEM_NOTICE.LOG</span>
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-canvas/85 backdrop-blur-md border-b border-hairline">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 h-14 flex items-center justify-between gap-4">
+            <!-- Brand / Identity -->
+            <button onclick="switchView('overview')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="text-sm font-medium tracking-tight text-zinc-100 group-hover:text-white">Pranav</span>
+                <span class="font-mono text-xs text-zinc-500">/ LIGHT0X7</span>
+            </button>
+
+            <!-- Minimal Navigation Links -->
+            <nav class="hidden sm:flex items-center gap-1" id="desktop-nav">
+                <button onclick="switchView('overview')" data-view="overview" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-white bg-subtle transition">Overview</button>
+                <button onclick="switchView('pathway')" data-view="pathway" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 transition">Pathway</button>
+                <button onclick="switchView('projects')" data-view="projects" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 transition">Projects</button>
+                <button onclick="switchView('recognition')" data-view="recognition" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 transition">Recognition</button>
+                <button onclick="switchView('notes')" data-view="notes" class="nav-link px-2.5 py-1.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 transition">Notes</button>
+            </nav>
+
+            <!-- Command Palette Trigger -->
+            <button onclick="openCommandModal()" class="flex items-center gap-2 px-2.5 py-1 rounded-md bg-surface hover:bg-subtle border border-hairline text-xs text-zinc-400 hover:text-zinc-200 transition">
+                <span class="font-mono text-[11px]">Terminal</span>
+                <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-canvas border border-hairline text-zinc-500">⌘K</kbd>
+            </button>
+        </div>
+
+        <!-- Mobile Sub-Navigation -->
+        <div class="sm:hidden border-t border-hairline px-5 py-2 flex items-center gap-1.5 overflow-x-auto">
+            <button onclick="switchView('overview')" data-view="overview" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-white bg-subtle">Overview</button>
+            <button onclick="switchView('pathway')" data-view="pathway" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400">Pathway</button>
+            <button onclick="switchView('projects')" data-view="projects" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400">Projects</button>
+            <button onclick="switchView('recognition')" data-view="recognition" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400">Recognition</button>
+            <button onclick="switchView('notes')" data-view="notes" class="nav-link shrink-0 px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400">Notes</button>
+        </div>
+    </header>
+
+    <!-- Main Editorial Content Container -->
+    <main class="w-full max-w-3xl mx-auto px-5 sm:px-6 py-12 sm:py-16 flex-grow">
+
+        <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+        <section id="view-overview" class="view-panel fade-in space-y-12">
+            <!-- Hero Statement -->
+            <div class="space-y-5">
+                <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-400">
+                    <span>Chandigarh, India</span>
+                    <span>•</span>
+                    <span>Age 16</span>
                 </div>
-                <button onclick="closeWelcomeModal()" class="text-zinc-400 hover:text-white text-xs font-mono px-2 py-1 bg-zinc-900 border border-zinc-800 rounded">CLOSE [X]</button>
-            </div>
-            
-            <div class="space-y-3 text-xs sm:text-sm text-zinc-300 font-mono">
-                <p class="text-sky-400 font-bold">&gt; NEW BEGINNING // FRESH START</p>
-                <p>Hey there! Welcome to my terminal portfolio. I've officially left behind web development and building random .exe applications.</p>
-                <p>I am starting completely fresh in a new direction—focusing on core computer science and learning C++ from scratch.</p>
-                <p class="text-amber-400/90 text-xs pt-1">&gt; Click anywhere on the screen or hit the button below to enter the terminal.</p>
+                <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-100 leading-snug">
+                    Starting fresh with C++ and core computer science fundamentals.
+                </h1>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-2xl">
+                    I’m Pranav (LIGHT0X7), a 16-year-old student based in Chandigarh. I recently stepped away from web development and building standalone <code class="font-mono text-xs text-zinc-300 bg-subtle px-1.5 py-0.5 rounded border border-hairline">.exe</code> utilities to focus intentionally on low-level programming, memory, and algorithmic thinking from scratch.
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="mailto:pranavinspiron@gmail.com" class="px-3.5 py-2 rounded-lg bg-zinc-100 hover:bg-white text-canvas text-xs font-medium transition">
+                        Get in touch
+                    </a>
+                    <button onclick="copyEmail(this)" class="px-3.5 py-2 rounded-lg bg-surface hover:bg-subtle border border-hairline text-zinc-300 text-xs font-mono transition">
+                        pranavinspiron@gmail.com
+                    </button>
+                    <a href="https://github.com/Light-0x7" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg hover:bg-subtle text-zinc-400 hover:text-zinc-100 text-xs font-medium transition">
+                        GitHub &nearr;
+                    </a>
+                </div>
             </div>
 
-            <div class="pt-2 flex justify-end">
-                <button onclick="closeWelcomeModal()" class="px-4 py-2 bg-sky-500/10 text-sky-400 border border-sky-500/40 hover:bg-sky-500/20 rounded text-xs font-mono transition-all font-bold">ENTER TERMINAL &gt;&gt;</button>
+            <hr class="border-hairline">
+
+            <!-- Highlighted Recognition (Clean Editorial Callout) -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-500">Selected Highlight</h2>
+                    <button onclick="switchView('recognition')" class="text-xs text-zinc-400 hover:text-zinc-100 transition">All awards &rarr;</button>
+                </div>
+                <div onclick="switchView('recognition')" class="p-5 rounded-xl bg-surface hover:bg-subtle/70 border border-hairline transition cursor-pointer">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h3 class="text-sm font-semibold text-zinc-100">NASA Space Apps Challenge 2025 — CitySense</h3>
+                        <span class="font-mono text-xs text-zinc-300 bg-canvas px-2 py-0.5 rounded border border-hairline self-start">2nd / 140 Global</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        Contributed to building an environmental monitoring prototype delivering actionable insights across thermal zones and air quality metrics.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Current Focus & Off-Screen -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="space-y-2.5">
+                    <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-500">Current Focus</h2>
+                    <div class="p-4 rounded-xl bg-surface border border-hairline space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-medium text-zinc-200">Stage 01: C++ Syntax &amp; Control Flow</span>
+                            <span class="font-mono text-zinc-500">25%</span>
+                        </div>
+                        <div class="w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-zinc-200 w-1/4 rounded-full"></div>
+                        </div>
+                        <p class="text-xs text-zinc-400 pt-1 leading-relaxed">
+                            Practicing standard I/O, conditionals, and iteration loops before moving to functions and parameter passing.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h2 class="font-mono text-xs uppercase tracking-wider text-zinc-500">Off-Screen</h2>
+                    <div class="p-4 rounded-xl bg-surface border border-hairline space-y-2.5 text-xs text-zinc-400 leading-relaxed">
+                        <p><span class="text-zinc-200 font-medium">Competitive Tennis</span> — Training on court for discipline, footwork, and match strategy.</p>
+                        <p><span class="text-zinc-200 font-medium">Doodle Art</span> — Sketching monochrome illustrations in spare notebooks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: PATHWAY ==================== -->
+        <section id="view-pathway" class="view-panel hidden fade-in space-y-8">
+            <div class="space-y-2">
+                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">C++ Learning Pathway</h1>
+                <p class="text-sm text-zinc-400">A structured curriculum from basic syntax to object-oriented design.</p>
+            </div>
+
+            <div class="divide-y divide-hairline border-y border-hairline">
+                <!-- Stage 01 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1 max-w-xl">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-xs text-zinc-500">01</span>
+                            <h3 class="text-sm font-medium text-zinc-100">C++ Syntax &amp; Basic Control Structures</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-400 pl-6 leading-relaxed">
+                            Data types, standard input/output streams, conditional branching (<code class="font-mono text-xs text-zinc-300">if-else</code>, <code class="font-mono text-xs text-zinc-300">switch</code>), and loop constructs (<code class="font-mono text-xs text-zinc-300">for</code>, <code class="font-mono text-xs text-zinc-300">while</code>).
+                        </p>
+                    </div>
+                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-zinc-100 text-canvas font-medium self-start sm:ml-6 shrink-0">In Progress</span>
+                </div>
+
+                <!-- Stage 02 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1 max-w-xl">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-xs text-zinc-500">02</span>
+                            <h3 class="text-sm font-medium text-zinc-300">Functions &amp; Parameter Passing</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-500 pl-6 leading-relaxed">
+                            Modular decomposition, function signatures, pass-by-value vs. pass-by-reference, and variable scope.
+                        </p>
+                    </div>
+                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-surface border border-hairline text-zinc-400 self-start sm:ml-6 shrink-0">Up Next</span>
+                </div>
+
+                <!-- Stage 03 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1 max-w-xl">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-xs text-zinc-500">03</span>
+                            <h3 class="text-sm font-medium text-zinc-300">Arrays &amp; Vectors</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-500 pl-6 leading-relaxed">
+                            Fixed-size arrays, dynamic containers with <code class="font-mono text-xs text-zinc-400">std::vector</code>, traversal patterns, and introductory algorithms.
+                        </p>
+                    </div>
+                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-surface border border-hairline text-zinc-500 self-start sm:ml-6 shrink-0">Planned</span>
+                </div>
+
+                <!-- Stage 04 -->
+                <div class="py-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-1 max-w-xl">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-xs text-zinc-500">04</span>
+                            <h3 class="text-sm font-medium text-zinc-300">Object-Oriented Programming in C++</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-zinc-500 pl-6 leading-relaxed">
+                            Classes, structs, encapsulation, constructors/destructors, inheritance, and polymorphism.
+                        </p>
+                    </div>
+                    <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-surface border border-hairline text-zinc-500 self-start sm:ml-6 shrink-0">Planned</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: PROJECTS ==================== -->
+        <section id="view-projects" class="view-panel hidden fade-in space-y-8">
+            <div class="space-y-2">
+                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">Projects &amp; Labs</h1>
+                <p class="text-sm text-zinc-400">Focused console exercises built to solidify C++ fundamentals.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Console Calculator -->
+                <div class="p-5 rounded-xl bg-surface border border-hairline flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs text-zinc-400">calculator.cpp</span>
+                            <span class="font-mono text-[11px] text-zinc-400 px-2 py-0.5 rounded bg-canvas border border-hairline">In Progress</span>
+                        </div>
+                        <h3 class="text-sm font-semibold text-zinc-100">Console Calculator</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed">
+                            Command-line arithmetic calculator designed to practice operators, input validation, and <code class="font-mono text-zinc-300">switch</code> statements.
+                        </p>
+                    </div>
+                    <button onclick="toggleCode('calc-code')" class="text-left font-mono text-xs text-zinc-300 hover:text-white transition">
+                        View source outline &rarr;
+                    </button>
+                </div>
+
+                <!-- Number Guessing Game -->
+                <div class="p-5 rounded-xl bg-surface border border-hairline flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs text-zinc-400">guess.cpp</span>
+                            <span class="font-mono text-[11px] text-zinc-400 px-2 py-0.5 rounded bg-canvas border border-hairline">Planned</span>
+                        </div>
+                        <h3 class="text-sm font-semibold text-zinc-100">Number Guessing Game</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed">
+                            Interactive terminal game to practice <code class="font-mono text-zinc-300">while</code> loops, state tracking, and conditional branching.
+                        </p>
+                    </div>
+                    <button onclick="toggleCode('guess-code')" class="text-left font-mono text-xs text-zinc-300 hover:text-white transition">
+                        View source outline &rarr;
+                    </button>
+                </div>
+
+                <!-- Simple To-Do List -->
+                <div class="p-5 rounded-xl bg-surface border border-hairline flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs text-zinc-400">todo.cpp</span>
+                            <span class="font-mono text-[11px] text-zinc-400 px-2 py-0.5 rounded bg-canvas border border-hairline">Planned</span>
+                        </div>
+                        <h3 class="text-sm font-semibold text-zinc-100">Simple To-Do List</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed">
+                            Minimal CLI task manager to practice standard string input/output and basic list storage.
+                        </p>
+                    </div>
+                    <span class="font-mono text-xs text-zinc-500">Stage 03 milestone</span>
+                </div>
+
+                <!-- Terminal Portfolio -->
+                <div class="p-5 rounded-xl bg-surface border border-hairline flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs text-zinc-400">portfolio</span>
+                            <span class="font-mono text-[11px] text-zinc-100 px-2 py-0.5 rounded bg-subtle border border-hairline">Built</span>
+                        </div>
+                        <h3 class="text-sm font-semibold text-zinc-100">Minimalist Portfolio</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed">
+                            Clean editorial web presence with an integrated command palette (<code class="font-mono text-zinc-300">⌘K</code>) documenting my transition to C++.
+                        </p>
+                    </div>
+                    <a href="https://github.com/Light-0x7" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-300 hover:text-white transition">
+                        github.com/Light-0x7 &nearr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Expandable Code Preview Panels -->
+            <div id="calc-code" class="hidden p-4 rounded-xl bg-surface border border-hairline space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
+                    <span>calculator.cpp — Draft</span>
+                    <button onclick="toggleCode('calc-code')" class="hover:text-white">Close</button>
+                </div>
+                <pre class="font-mono text-xs text-zinc-300 overflow-x-auto leading-relaxed"><code>#include &lt;iostream&gt;
+
+int main() {
+    double a, b;
+    char op;
+    std::cout &lt;&lt; "Expression (e.g. 12 + 4): ";
+    std::cin &gt;&gt; a &gt;&gt; op &gt;&gt; b;
+
+    switch (op) {
+        case '+': std::cout &lt;&lt; a + b &lt;&lt; '\n'; break;
+        case '-': std::cout &lt;&lt; a - b &lt;&lt; '\n'; break;
+        case '*': std::cout &lt;&lt; a * b &lt;&lt; '\n'; break;
+        case '/': std::cout &lt;&lt; (b != 0 ? a / b : 0) &lt;&lt; '\n'; break;
+    }
+    return 0;
+}</code></pre>
+            </div>
+
+            <div id="guess-code" class="hidden p-4 rounded-xl bg-surface border border-hairline space-y-2">
+                <div class="flex items-center justify-between font-mono text-xs text-zinc-400">
+                    <span>guess.cpp — Draft</span>
+                    <button onclick="toggleCode('guess-code')" class="hover:text-white">Close</button>
+                </div>
+                <pre class="font-mono text-xs text-zinc-300 overflow-x-auto leading-relaxed"><code>#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+#include &lt;ctime&gt;
+
+int main() {
+    std::srand(static_cast&lt;unsigned&gt;(std::time(nullptr)));
+    int target = (std::rand() % 100) + 1;
+    int guess = 0;
+
+    while (guess != target) {
+        std::cout &lt;&lt; "Enter guess (1-100): ";
+        std::cin &gt;&gt; guess;
+        if (guess &lt; target) std::cout &lt;&lt; "Higher\n";
+        else if (guess &gt; target) std::cout &lt;&lt; "Lower\n";
+    }
+    std::cout &lt;&lt; "Correct.\n";
+    return 0;
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: RECOGNITION ==================== -->
+        <section id="view-recognition" class="view-panel hidden fade-in space-y-8">
+            <div class="space-y-2">
+                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">Hackathons &amp; Recognition</h1>
+                <p class="text-sm text-zinc-400">Selected global competitions and community engineering events.</p>
+            </div>
+
+            <div class="divide-y divide-hairline border-y border-hairline">
+                <!-- NASA Space Apps -->
+                <div class="py-6 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base font-semibold text-zinc-100">NASA Space Apps Challenge 2025</h3>
+                        <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-zinc-100 text-canvas font-medium">2nd / 140 Global</span>
+                    </div>
+                    <p class="font-mono text-xs text-zinc-400">Project: CitySense</p>
+                    <p class="text-sm text-zinc-400 leading-relaxed pt-1">
+                        Contributed to building an environmental monitoring prototype delivering insights across urban thermal zones and air quality metrics.
+                    </p>
+                </div>
+
+                <!-- MLH Hacking for Good -->
+                <div class="py-6 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base font-semibold text-zinc-100">Global Hack Week: Hacking for Good</h3>
+                        <span class="font-mono text-xs text-zinc-500">MLH • 2026</span>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Participated in community-focused coding challenges aimed at solving social impact problems through accessible technology.
+                    </p>
+                </div>
+
+                <!-- MLH Data Week -->
+                <div class="py-6 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base font-semibold text-zinc-100">Global Hack Week: Data Week</h3>
+                        <span class="font-mono text-xs text-zinc-500">MLH • 2025</span>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Explored data handling fundamentals, practiced dataset visualization challenges, and collaborated in technical workshops.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 5: NOTES ==================== -->
+        <section id="view-notes" class="view-panel hidden fade-in space-y-8">
+            <div class="space-y-2">
+                <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">Notes</h1>
+                <p class="text-sm text-zinc-400">Brief entries documenting my C++ learning progress.</p>
+            </div>
+
+            <div class="divide-y divide-hairline border-y border-hairline">
+                <article class="py-6 space-y-2">
+                    <div class="flex items-center gap-3 font-mono text-xs text-zinc-500">
+                        <span>04 Aug 2026</span>
+                        <span>•</span>
+                        <span>Entry #002</span>
+                    </div>
+                    <h3 class="text-base font-semibold text-zinc-100">Practicing Control Flow in C++</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Learning how <code class="font-mono text-xs text-zinc-300">if-else</code> statements and <code class="font-mono text-xs text-zinc-300">while</code> loops work together to govern program execution flow. Writing small terminal routines without external abstractions makes logic much clearer.
+                    </p>
+                </article>
+
+                <article class="py-6 space-y-2">
+                    <div class="flex items-center gap-3 font-mono text-xs text-zinc-500">
+                        <span>15 Jul 2026</span>
+                        <span>•</span>
+                        <span>Entry #001</span>
+                    </div>
+                    <h3 class="text-base font-semibold text-zinc-100">Starting Fresh with C++</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Left web development and standalone <code class="font-mono text-xs text-zinc-300">.exe</code> projects behind. Focusing on <code class="font-mono text-xs text-zinc-300">std::cout</code>, primitive data types, compilation, and writing my first clean C++ programs from scratch.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-hairline">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+            <div class="flex items-center gap-2">
+                <span class="text-zinc-300 font-medium">Pranav (LIGHT0X7)</span>
+                <span>•</span>
+                <span>Chandigarh, India</span>
+            </div>
+            <div class="flex items-center gap-4 font-mono">
+                <a href="mailto:pranavinspiron@gmail.com" class="hover:text-zinc-200 transition">Email</a>
+                <a href="https://github.com/Light-0x7" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-200 transition">GitHub</a>
+                <button onclick="openCommandModal()" class="hover:text-zinc-200 transition">⌘K</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal Command Palette / Terminal Modal (⌘K or /) -->
+    <div id="cmd-modal" onclick="closeCommandModal()" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-start justify-center pt-20 sm:pt-28 px-4">
+        <div onclick="event.stopPropagation()" class="w-full max-w-lg rounded-xl bg-surface border border-hairline shadow-2xl overflow-hidden">
+            <!-- Input Bar -->
+            <form onsubmit="handleCommandSubmit(event)" class="flex items-center gap-3 px-4 py-3 border-b border-hairline">
+                <span class="font-mono text-xs text-zinc-500">$</span>
+                <input 
+                    type="text" 
+                    id="cmd-input" 
+                    placeholder="Type a view or command (overview, pathway, projects, notes, copy)..." 
+                    class="w-full bg-transparent text-xs sm:text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none font-mono"
+                    autocomplete="off"
+                >
+                <button type="button" onclick="closeCommandModal()" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-canvas border border-hairline text-zinc-500 hover:text-zinc-300">ESC</button>
+            </form>
+
+            <!-- Quick Actions List -->
+            <div class="p-2 space-y-0.5 font-mono text-xs" id="cmd-suggestions">
+                <button onclick="execCmd('overview')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
+                    <span>overview</span>
+                    <span class="text-zinc-500 text-[11px]">Profile &amp; summary</span>
+                </button>
+                <button onclick="execCmd('pathway')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
+                    <span>pathway</span>
+                    <span class="text-zinc-500 text-[11px]">C++ learning roadmap</span>
+                </button>
+                <button onclick="execCmd('projects')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
+                    <span>projects</span>
+                    <span class="text-zinc-500 text-[11px]">C++ labs &amp; code drafts</span>
+                </button>
+                <button onclick="execCmd('recognition')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
+                    <span>recognition</span>
+                    <span class="text-zinc-500 text-[11px]">NASA Space Apps &amp; MLH</span>
+                </button>
+                <button onclick="execCmd('notes')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
+                    <span>notes</span>
+                    <span class="text-zinc-500 text-[11px]">Developer journal</span>
+                </button>
+                <button onclick="execCmd('copy')" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-zinc-300 hover:bg-subtle hover:text-white transition text-left">
+                    <span>copy email</span>
+                    <span class="text-zinc-500 text-[11px]">pranavinspiron@gmail.com</span>
+                </button>
+            </div>
+
+            <!-- Feedback Footer -->
+            <div id="cmd-feedback" class="px-4 py-2 bg-canvas border-t border-hairline font-mono text-[11px] text-zinc-500 flex justify-between">
+                <span>Press Enter to run</span>
+                <span>LIGHT0X7</span>
             </div>
         </div>
     </div>
 
-    <!-- Top Status Bar -->
-    <header class="w-full max-w-4xl mx-auto mb-6">
-        <div class="terminal-box rounded-t-lg p-3 flex flex-wrap justify-between items-center text-xs border-b-0">
-            <div class="flex items-center gap-2">
-                <div class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></div>
-                <div class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></div>
-                <div class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></div>
-                <span class="ml-2 text-zinc-400 font-bold">light@terminal:~</span>
-            </div>
-            <div class="flex items-center gap-4 text-zinc-400">
-                <span id="live-clock" class="text-sky-400 font-mono">00:00:00</span>
-                <span class="hidden sm:inline">|</span>
-                <span class="hidden sm:inline text-emerald-400">STATUS: ONLINE</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Terminal Container -->
-    <main class="w-full max-w-4xl mx-auto terminal-box rounded-b-lg p-4 sm:p-8 flex-grow flex flex-col justify-between mb-6 shadow-2xl relative">
-        
-        <!-- Terminal Output Screen -->
-        <div id="terminal-screen" class="space-y-6 text-sm sm:text-base mb-6 overflow-y-auto max-h-[60vh] pr-2">
-            
-            <!-- Boot sequence header -->
-            <div id="boot-seq" class="space-y-2 text-zinc-400 font-mono">
-                <p class="text-xs text-zinc-500">[System initialization sequence initiated...]</p>
-                <p class="text-xs text-zinc-500">Fresh start: Leaving web dev & .exe apps behind. Stepping into C++ & CS fundamentals.</p>
-                <pre class="ascii-art text-sky-400 my-4 font-mono font-bold">
- ██╗     ██╗ ██████╗ ██  ██  ██████╗ 
- ██║     ██║██╔════╝ ██  ██  ██╔══██╗
- ██║     ██║██║  ███ ██████  ██████╔╝
- ██║     ██║██║   ██║██  ██  ██╔═══╝ 
- ███████╗██║╚██████╔╝██  ██  ██║     </pre>
-                <p class="text-white font-bold">&gt; Welcome to LIGHT0X7's Developer Terminal (v2.6.0)</p>
-                <p class="text-xs text-zinc-400">Pranav // 16yo Student based in Chandigarh, India. Starting completely fresh with C++ & fundamentals.</p>
-                <p class="text-xs text-zinc-500">Type <span class="text-sky-400 font-bold">help</span> or click the navigation tabs below to browse.</p>
-                <div class="border-b border-zinc-800 my-4"></div>
-            </div>
-
-            <!-- Mini-Page Navigation Tabs -->
-            <div class="flex items-center gap-1 border-b border-zinc-800 pb-2 overflow-x-auto text-xs font-mono">
-                <span class="text-zinc-500 pr-2">VIEWS:</span>
-                <button onclick="switchView('home')" id="tab-home" class="px-3 py-1 bg-sky-500/10 text-sky-400 border border-sky-500/30 rounded transition-all">[home]</button>
-                <button onclick="switchView('about')" id="tab-about" class="px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 rounded transition-all">[about]</button>
-                <button onclick="switchView('pathway')" id="tab-pathway" class="px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 rounded transition-all">[pathway]</button>
-                <button onclick="switchView('projects')" id="tab-projects" class="px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 rounded transition-all">[projects]</button>
-                <button onclick="switchView('hackathons')" id="tab-hackathons" class="px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 rounded transition-all">[hackathons]</button>
-                <button onclick="switchView('notes')" id="tab-notes" class="px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 rounded transition-all">[notes]</button>
-                <button onclick="switchView('contact')" id="tab-contact" class="px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 rounded transition-all">[contact]</button>
-            </div>
-
-            <!-- Dynamic Output Container -->
-            <div id="output-area" class="space-y-4 pt-2">
-                <!-- Default Home View Rendered on Load -->
-                <div id="view-home" class="space-y-3 view-panel">
-                    <div class="flex items-center gap-2 text-sky-400 font-bold">
-                        <span>┌─</span>
-                        <span>PROFILE.JSON</span>
-                    </div>
-                    <div class="pl-4 border-l border-zinc-800 space-y-2 text-zinc-300">
-                        <p><span class="text-zinc-500">Name:</span> Pranav (LIGHT0X7)</p>
-                        <p><span class="text-zinc-500">Age:</span> 16</p>
-                        <p><span class="text-zinc-500">Location:</span> Chandigarh, India</p>
-                        <p><span class="text-zinc-500">Status:</span> Fresh Start // Left Web Dev & .exe apps behind</p>
-                        <p><span class="text-zinc-500">Current Focus:</span> Learning C++ & CS Fundamentals from scratch</p>
-                        <p><span class="text-zinc-500">Top Achievement:</span> NASA Space Apps Challenge 2025 (2nd / 140 Global)</p>
-                        <p><span class="text-zinc-500">Contact:</span> <a href="mailto:pranavinspiron@gmail.com" class="text-sky-400 hover:underline">pranavinspiron@gmail.com</a></p>
-                    </div>
-                </div>
-
-                <!-- About Mini-Page -->
-                <div id="view-about" class="space-y-3 view-panel hidden">
-                    <div class="flex items-center gap-2 text-sky-400 font-bold">
-                        <span>┌─</span>
-                        <span>ABOUT.MD</span>
-                    </div>
-                    <div class="space-y-2 pl-4 border-l border-zinc-800 text-zinc-300 text-sm">
-                        <p class="text-sky-400 font-bold">&gt; NEW_CHAPTER</p>
-                        <p>I'm Pranav, a 16-year-old student based in Chandigarh, India. I've recently made a clean break from web development and random .exe app projects.</p>
-                        <p>I'm starting completely fresh in a new direction—learning C++ from scratch and building a solid foundation in computer science.</p>
-                        <p class="text-xs text-zinc-500 mt-1">Off-screen: Sketching doodle art and playing competitive tennis.</p>
-                    </div>
-                </div>
-
-                <!-- Pathway Mini-Page -->
-                <div id="view-pathway" class="space-y-3 view-panel hidden">
-                    <div class="flex items-center gap-2 text-sky-400 font-bold">
-                        <span>┌─</span>
-                        <span>PATHWAY.LOG</span>
-                    </div>
-                    <div class="space-y-3 pl-4 border-l border-zinc-800 text-xs sm:text-sm font-mono">
-                        <p class="text-sky-400 font-bold">&gt; C++_LEARNING_ROADMAP</p>
-                        <div class="space-y-2">
-                            <div class="bg-zinc-900/60 p-2.5 rounded border border-zinc-800 flex justify-between items-center">
-                                <span>[01] C++ Syntax & Basic Control Structures</span>
-                                <span class="text-sky-400 font-bold">CURRENT FOCUS</span>
-                            </div>
-                            <div class="bg-zinc-900/60 p-2.5 rounded border border-zinc-800 flex justify-between items-center">
-                                <span>[02] Functions & Parameter Passing</span>
-                                <span class="text-zinc-500 font-bold">NEXT</span>
-                            </div>
-                            <div class="bg-zinc-900/60 p-2.5 rounded border border-zinc-800 flex justify-between items-center">
-                                <span>[03] Arrays & Vectors</span>
-                                <span class="text-zinc-500 font-bold">UPCOMING</span>
-                            </div>
-                            <div class="bg-zinc-900/60 p-2.5 rounded border border-zinc-800 flex justify-between items-center">
-                                <span>[04] Object-Oriented Programming in C++</span>
-                                <span class="text-zinc-500 font-bold">FUTURE</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Projects Mini-Page -->
-                <div id="view-projects" class="space-y-3 view-panel hidden">
-                    <div class="flex items-center gap-2 text-sky-400 font-bold">
-                        <span>┌─</span>
-                        <span>PROJECTS.DIR</span>
-                    </div>
-                    <div class="space-y-3 pl-4 border-l border-zinc-800 text-xs sm:text-sm">
-                        <p class="text-sky-400 font-bold">&gt; C++_STUDENT_PROJECTS</p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-zinc-900/50 p-3 rounded border border-zinc-800">
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-white font-bold">Console Calculator</span>
-                                    <span class="text-[10px] text-amber-400 border border-amber-500/30 px-1.5 py-0.5 font-mono">COMING SOON</span>
-                                </div>
-                                <p class="text-xs text-zinc-400">Simple command-line calculator in development to practice arithmetic operators and switch statements in C++.</p>
-                            </div>
-                            <div class="bg-zinc-900/50 p-3 rounded border border-zinc-800">
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-white font-bold">Number Guessing Game</span>
-                                    <span class="text-[10px] text-amber-400 border border-amber-500/30 px-1.5 py-0.5 font-mono">COMING SOON</span>
-                                </div>
-                                <p class="text-xs text-zinc-400">Interactive terminal game planned to practice loops and conditional checks in C++.</p>
-                            </div>
-                            <div class="bg-zinc-900/50 p-3 rounded border border-zinc-800">
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-white font-bold">Simple To-Do List</span>
-                                    <span class="text-[10px] text-amber-400 border border-amber-500/30 px-1.5 py-0.5 font-mono">COMING SOON</span>
-                                </div>
-                                <p class="text-xs text-zinc-400">Basic task tracker planned to understand data input/output in the console.</p>
-                            </div>
-                            <div class="bg-zinc-900/50 p-3 rounded border border-zinc-800">
-                                <div class="flex justify-between items-center mb-1">
-                                    <span class="text-white font-bold">Terminal Portfolio</span>
-                                    <span class="text-[10px] text-emerald-400 border border-emerald-500/30 px-1.5 py-0.5 font-mono">BUILT</span>
-                                </div>
-                                <p class="text-xs text-zinc-400">Monochrome interactive terminal interface created while learning basic CSS styling.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Hackathons Mini-Page -->
-                <div id="view-hackathons" class="space-y-3 view-panel hidden">
-                    <div class="flex items-center gap-2 text-amber-400 font-bold">
-                        <span>┌─</span>
-                        <span>AWARDS.LOG</span>
-                    </div>
-                    <div class="space-y-3 pl-4 border-l border-amber-500 text-xs sm:text-sm">
-                        <!-- NASA Hackathon -->
-                        <div class="bg-zinc-900/50 p-4 rounded border border-zinc-800 space-y-2">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                                <p class="text-amber-500 font-bold uppercase">NASA Space Apps Challenge 2025 // 2nd / 140 Global</p>
-                            </div>
-                            <p class="text-white font-bold">Project: CitySense</p>
-                            <p class="text-zinc-300">Contributed to building an environmental monitoring prototype delivering insights across thermal zones and air quality metrics.</p>
-                        </div>
-                        
-                        <!-- MLH Data Week -->
-                        <div class="bg-zinc-900/50 p-4 rounded border border-zinc-800 space-y-2">
-                            <p class="text-sky-400 font-bold uppercase">Global Hack Week: Data Week 2025 (MLH)</p>
-                            <p class="text-zinc-300">Explored data handling basics, practiced dataset visualization challenges, and collaborated in beginner workshops during the week-long event.</p>
-                        </div>
-
-                        <!-- MLH Hacking for Good -->
-                        <div class="bg-zinc-900/50 p-4 rounded border border-zinc-800 space-y-2">
-                            <p class="text-sky-400 font-bold uppercase">Global Hack Week: Hacking for Good (2026)</p>
-                            <p class="text-zinc-300">Participated in community-focused coding challenges aimed at solving social impact problems through accessible technology.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Notes Mini-Page -->
-                <div id="view-notes" class="space-y-3 view-panel hidden">
-                    <div class="flex items-center gap-2 text-sky-400 font-bold">
-                        <span>┌─</span>
-                        <span>NOTEBOOK.MD</span>
-                    </div>
-                    <div class="space-y-3 pl-4 border-l border-zinc-800 text-xs">
-                        <p class="text-sky-400 font-bold">&gt; DEVELOPER_JOURNAL</p>
-                        <div class="space-y-2">
-                            <div class="bg-zinc-900/40 p-2.5 rounded border border-zinc-800">
-                                <p class="text-zinc-500 font-mono text-[10px]">NOTE #002 // 04 Aug 2026</p>
-                                <p class="text-white font-semibold">Practicing Control Flow in C++</p>
-                                <p class="text-zinc-400">Learning how `if-else` statements and `while` loops work together to control program execution flow.</p>
-                            </div>
-                            <div class="bg-zinc-900/40 p-2.5 rounded border border-zinc-800">
-                                <p class="text-zinc-500 font-mono text-[10px]">NOTE #001 // 15 Jul 2026</p>
-                                <p class="text-white font-semibold">Starting Fresh with C++</p>
-                                <p class="text-zinc-400">Left web dev behind. Understanding `std::cout`, basic data types, and writing my first `Hello World` in C++.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Contact Mini-Page -->
-                <div id="view-contact" class="space-y-3 view-panel hidden">
-                    <div class="flex items-center gap-2 text-sky-400 font-bold">
-                        <span>┌─</span>
-                        <span>CONTACT.CFG</span>
-                    </div>
-                    <div class="space-y-2 pl-4 border-l border-zinc-800 text-xs sm:text-sm font-mono">
-                        <p class="text-sky-400 font-bold">&gt; GET_IN_TOUCH</p>
-                        <p>Location: Chandigarh, India</p>
-                        <p>Email: <a href="mailto:pranavinspiron@gmail.com" class="text-sky-400 hover:underline">pranavinspiron@gmail.com</a></p>
-                        <p>GitHub: <a href="https://github.com/Light-0x7" target="_blank" class="text-sky-400 hover:underline">github.com/Light-0x7</a></p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Terminal Command Prompt Input & Quick Actions -->
-        <div class="mt-auto pt-4 border-t border-zinc-800">
-            <!-- Command Line Input Form -->
-            <form id="command-form" onsubmit="handleFormSubmit(event)" class="flex items-center gap-2 bg-zinc-950 p-3 rounded border border-zinc-800 focus-within:border-sky-500 transition-all">
-                <span class="text-sky-400 font-bold">guest@light-pc:~$</span>
-                <input type="text" id="user-input" class="command-input" placeholder="Type a command (home, about, pathway, projects)..." autocomplete="off" autofocus>
-                <span class="blink text-sky-400 font-bold">█</span>
-            </form>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 font-mono gap-2">
-        <div class="flex items-center gap-3">
-            <span>[ Terminal v2.6 ]</span>
-            <span>|</span>
-            <a href="https://github.com/Light-0x7" target="_blank" class="hover:text-sky-400 transition-colors">&lt;github&gt;</a>
-        </div>
-        <span>LIGHT &copy; 2026</span>
-    </footer>
-
-    <!-- Interactive Terminal Engine Script -->
     <script>
-        // Welcome Modal Closer
-        function closeWelcomeModal() {
-            const modal = document.getElementById('welcome-modal');
-            if(modal) {
-                modal.style.opacity = '0';
-                modal.style.transition = 'opacity 0.25s ease';
-                setTimeout(() => modal.remove(), 250);
-            }
-        }
+        const validViews = ['overview', 'pathway', 'projects', 'recognition', 'notes'];
 
-        // Live Clock
-        setInterval(() => {
-            const now = new Date();
-            document.getElementById('live-clock').innerText = now.toTimeString().split(' ')[0];
-        }, 1000);
-
-        // Mini-Page Switcher
         function switchView(viewName) {
-            // Hide all view panels
-            const panels = document.querySelectorAll('.view-panel');
-            panels.forEach(p => p.classList.add('hidden'));
+            if (!validViews.includes(viewName)) return;
 
-            // Show selected view panel
+            document.querySelectorAll('.view-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
             const target = document.getElementById('view-' + viewName);
-            if(target) {
+            if (target) {
                 target.classList.remove('hidden');
+                target.classList.remove('fade-in');
+                void target.offsetWidth;
+                target.classList.add('fade-in');
             }
 
-            // Update tab styles
-            const allTabs = ['home', 'about', 'pathway', 'projects', 'hackathons', 'notes', 'contact'];
-            allTabs.forEach(t => {
-                const btn = document.getElementById('tab-' + t);
-                if(btn) {
-                    if(t === viewName) {
-                        btn.className = 'px-3 py-1 bg-sky-500/10 text-sky-400 border border-sky-500/30 rounded transition-all';
-                    } else {
-                        btn.className = 'px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 border border-zinc-800 rounded transition-all';
-                    }
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const isMatch = link.getAttribute('data-view') === viewName;
+                if (isMatch) {
+                    link.classList.remove('text-zinc-400', 'hover:text-zinc-100');
+                    link.classList.add('text-white', 'bg-subtle');
+                } else {
+                    link.classList.remove('text-white', 'bg-subtle');
+                    link.classList.add('text-zinc-400', 'hover:text-zinc-100');
                 }
             });
 
-            // Scroll screen to top
-            const screen = document.getElementById('terminal-screen');
-            screen.scrollTop = 0;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Command Handler
-        function handleFormSubmit(e) {
-            e.preventDefault();
-            const inputField = document.getElementById('user-input');
-            const cmd = inputField.value.trim().toLowerCase();
-            if(!cmd) return;
-
-            // Execute command
-            executeCommand(cmd);
-            inputField.value = '';
+        function toggleCode(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
         }
 
-        function executeCommand(cmd) {
-            switch(cmd) {
-                case 'home':
-                case 'about':
-                case 'pathway':
-                case 'projects':
-                case 'hackathons':
-                case 'notes':
-                case 'contact':
-                    switchView(cmd);
-                    break;
-                case 'help':
-                    switchView('home');
-                    break;
-                case 'clear':
-                    switchView('home');
-                    break;
-                default:
-                    // Clean message fallback
-                    const screen = document.getElementById('output-area');
-                    const notice = document.createElement('div');
-                    notice.className = 'text-xs text-amber-400 font-mono py-1';
-                    notice.innerText = 'Command not recognized: "' + cmd + '". Type home, about, pathway, projects, hackathons, notes, or contact.';
-                    screen.prepend(notice);
-                    break;
+        function copyEmail(btnEl) {
+            const email = 'pranavinspiron@gmail.com';
+            const input = document.createElement('input');
+            input.value = email;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+
+            if (btnEl) {
+                const original = btnEl.textContent;
+                btnEl.textContent = 'Copied to clipboard';
+                setTimeout(() => { btnEl.textContent = original; }, 1800);
             }
         }
+
+        // Command Palette Logic
+        function openCommandModal() {
+            const modal = document.getElementById('cmd-modal');
+            const input = document.getElementById('cmd-input');
+            modal.classList.remove('hidden');
+            input.value = '';
+            setTimeout(() => input.focus(), 10);
+        }
+
+        function closeCommandModal() {
+            document.getElementById('cmd-modal').classList.add('hidden');
+        }
+
+        function handleCommandSubmit(e) {
+            e.preventDefault();
+            const val = document.getElementById('cmd-input').value.trim().toLowerCase();
+            if (!val) return;
+            execCmd(val);
+        }
+
+        function execCmd(raw) {
+            const cmd = raw.trim().toLowerCase();
+            const feedback = document.getElementById('cmd-feedback');
+
+            if (validViews.includes(cmd) || cmd === 'home' || cmd === 'about') {
+                const mapped = (cmd === 'home' || cmd === 'about') ? 'overview' : cmd;
+                switchView(mapped);
+                closeCommandModal();
+                return;
+            }
+
+            if (cmd === 'hackathons' || cmd === 'awards') {
+                switchView('recognition');
+                closeCommandModal();
+                return;
+            }
+
+            if (cmd === 'copy' || cmd === 'copy email' || cmd === 'email' || cmd === 'contact') {
+                copyEmail(null);
+                feedback.innerHTML = '<span class="text-zinc-200">Copied pranavinspiron@gmail.com</span><span>LIGHT0X7</span>';
+                setTimeout(closeCommandModal, 700);
+                return;
+            }
+
+            if (cmd === 'github') {
+                window.open('https://github.com/Light-0x7', '_blank', 'noopener,noreferrer');
+                closeCommandModal();
+                return;
+            }
+
+            feedback.innerHTML = `<span class="text-zinc-300">Unknown command: "${cmd}"</span><span>Try: pathway, projects, notes, copy</span>`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                const modal = document.getElementById('cmd-modal');
+                modal.classList.contains('hidden') ? openCommandModal() : closeCommandModal();
+            } else if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                e.preventDefault();
+                openCommandModal();
+            } else if (e.key === 'Escape') {
+                closeCommandModal();
+            }
+        });
     </script>
 </body>
 </html>
